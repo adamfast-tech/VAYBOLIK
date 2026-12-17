@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vaybolik — Harm reduction education</title>
+<meta name="description" content="Public education about the harms of anabolic steroids, SARMs and peptides. Not medical advice. No products for sale.">
+<meta name="theme-color" content="#07080A">
+<meta name="robots" content="index, follow">
+<style>
+:root {
+  --ink: #07080A; --ink-2: #0A0C10; --ink-3: #10131A;
+  --bone: #F2EEE6; --dim: #9BA4B3; --dim-2: #6C7686;
+  --acid: #C9F75A; --acid-2: #9BDB22; --amber: #FFB345;
+  --blood: #FF5D62; --cyan: #5BE3E8;
+  --line: rgba(242,238,230,.10); --line-2: rgba(242,238,230,.20);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --spring: cubic-bezier(.34,1.4,.64,1);
+  --pad: clamp(18px, 5vw, 60px);
+  --max: 1220px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 16.5px; line-height: 1.62; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body.is-locked { overflow: hidden; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--acid); color: #0A0C10; }
+:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- ambient ---------- */
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.aurora { position: fixed; inset: -20vh -20vw auto; height: 92vh; z-index: 0; pointer-events: none; background: radial-gradient(58% 62% at 22% 18%, rgba(201,247,90,.14), transparent 62%), radial-gradient(46% 52% at 78% 8%, rgba(91,227,232,.10), transparent 60%), radial-gradient(60% 60% at 50% 0%, rgba(182,155,255,.06), transparent 70%); filter: blur(12px); animation: drift 28s var(--ease) infinite alternate; }
+@keyframes drift { from { transform: translate3d(-1.5%,0,0) scale(1); } to { transform: translate3d(2%,1.5%,0) scale(1.06); } }
+#bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5; }
+#prog { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--acid), var(--cyan)); z-index: 55; box-shadow: 0 0 14px rgba(201,247,90,.55); transition: width .12s linear; }
+
+/* ---------- header ---------- */
+.head { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 14px var(--pad); border-bottom: 1px solid transparent; transition: background .5s var(--ease), border-color .5s var(--ease), padding .5s var(--ease); }
+.head.is-stuck { background: rgba(7,8,10,.78); border-bottom-color: var(--line); backdrop-filter: blur(18px) saturate(140%); padding-top: 9px; padding-bottom: 9px; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, var(--acid), var(--acid-2)); color: #0A0C10; font-family: var(--mono); font-weight: 700; font-size: 15px; box-shadow: 0 0 0 1px rgba(201,247,90,.35), 0 8px 26px -12px rgba(201,247,90,.8); }
+.bname { font-family: var(--serif); font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
+.btag { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--acid); border: 1px solid rgba(201,247,90,.35); padding: 2px 6px; border-radius: 999px; transform: translateY(-1px); white-space: nowrap; }
+.nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: 13px; color: var(--dim); padding: 8px 10px; border-radius: 8px; white-space: nowrap; transition: color .3s, background .3s; }
+.nav a:hover { color: var(--bone); background: rgba(255,255,255,.05); }
+.tools { display: flex; gap: 8px; align-items: center; flex: none; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
+.lang button { border: 0; background: none; cursor: pointer; padding: 5px 8px; border-radius: 999px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--dim-2); transition: background .3s, color .3s; }
+.lang button:hover { color: var(--bone); }
+.lang button[aria-pressed="true"] { background: var(--acid); color: #0A0C10; font-weight: 700; }
+.signin { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 550; white-space: nowrap; transition: background .3s, border-color .3s, transform .35s var(--spring); }
+.signin:hover { background: rgba(255,255,255,.09); border-color: rgba(242,238,230,.35); transform: translateY(-1px); }
+.signin svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+@media (max-width: 900px) { .nav { display: none; } .tools { margin-left: auto; } .btag { display: none; } }
+@media (max-width: 560px) {
+  .head { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .mark { width: 30px; height: 30px; font-size: 13px; }
+  .bname { font-size: 16px; }
+  .signin { padding: 9px; }
+  .signin span { display: none; }
+  .lang button { padding: 5px 7px; }
+}
+
+/* ---------- layout ---------- */
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); position: relative; z-index: 2; }
+main { position: relative; z-index: 2; }
+.section { padding: clamp(64px, 8.5vw, 120px) 0; position: relative; }
+.section + .section { border-top: 1px solid var(--line); }
+.sec-head { margin-bottom: clamp(28px, 4vw, 46px); max-width: 760px; }
+.sec-num { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--acid); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.sec-num::after { content: ""; height: 1px; flex: 1; max-width: 86px; background: linear-gradient(90deg, rgba(201,247,90,.5), transparent); }
+.sec-title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.8vw, 58px); line-height: 1; letter-spacing: -.025em; margin: 0 0 15px; }
+.sec-title em { font-style: italic; color: var(--acid); }
+.sec-lede { color: var(--dim); font-size: clamp(15px, 1.6vw, 17px); margin: 0; max-width: 62ch; }
+
+/* ---------- hero ---------- */
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 118px 0 70px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 68px); align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 22px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px 7px 9px; background: rgba(255,255,255,.025); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 0 rgba(201,247,90,.55); animation: ping 2.6s var(--ease) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(201,247,90,.5); } 70% { box-shadow: 0 0 0 9px rgba(201,247,90,0); } 100% { box-shadow: 0 0 0 0 rgba(201,247,90,0); } }
+.hero h1 { font-family: var(--serif); font-weight: 400; margin: 0; font-size: clamp(50px, 9vw, 112px); line-height: .9; letter-spacing: -.045em; }
+html[lang="fr"] .hero h1 { font-size: clamp(42px, 7.4vw, 92px); }
+html[lang="ru"] .hero h1 { font-size: clamp(36px, 6.3vw, 78px); letter-spacing: -.04em; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .07em; }
+.hero h1 .ln > span { display: block; transform: translateY(110%); animation: rise 1.1s var(--ease) forwards; }
+.hero h1 .ln:nth-child(2) > span { animation-delay: .12s; }
+.hero h1 em { font-style: italic; color: var(--acid); }
+@keyframes rise { to { transform: translateY(0); } }
+.hero-lede { color: var(--dim); font-size: clamp(15.5px, 1.75vw, 18px); max-width: 48ch; margin: 24px 0 0; line-height: 1.62; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; border: 1px solid transparent; font-size: 14.5px; font-weight: 550; cursor: pointer; transition: transform .35s var(--spring), background .3s, color .3s, border-color .3s, box-shadow .4s; }
+.btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.btn-primary { background: var(--acid); color: #0A0C10; position: relative; overflow: hidden; box-shadow: 0 12px 40px -18px rgba(201,247,90,.9); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; translate: -120% 0; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transition: translate .8s var(--ease); }
+.btn-primary:hover { background: #D6FF6E; }
+.btn-primary:hover::after { translate: 120% 0; }
+.btn-ghost { background: rgba(255,255,255,.04); border-color: var(--line-2); color: var(--bone); }
+.btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(242,238,230,.35); }
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 42px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.hero-stats > div { padding: 16px 14px 0 0; }
+.hero-stats dt { font-family: var(--mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--dim-2); margin: 0 0 6px; line-height: 1.45; }
+.hero-stats dd { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); line-height: 1; letter-spacing: -.02em; }
+
+/* hero art: orbiting organs */
+.hero-art { position: relative; display: grid; place-items: center; min-height: 400px; }
+.orb { position: relative; width: min(86%, 430px); aspect-ratio: 1; }
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(242,238,230,.12); }
+.ring.r2 { inset: 12%; border-color: rgba(201,247,90,.18); border-style: dashed; animation: spin 46s linear infinite; }
+.ring.r3 { inset: 25%; border-color: rgba(91,227,232,.16); animation: spin 34s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.orb-core { position: absolute; inset: 33%; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(201,247,90,.24), rgba(201,247,90,.06) 52%, rgba(255,255,255,.02) 70%); border: 1px solid rgba(201,247,90,.3); display: grid; place-items: center; box-shadow: 0 0 80px -12px rgba(201,247,90,.35), inset 0 0 40px rgba(201,247,90,.08); animation: breathe 4.6s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 110px -6px rgba(201,247,90,.48), inset 0 0 46px rgba(201,247,90,.12); transform: scale(1.03); } }
+.orb-core .heart-img { width: 96%; height: 96%; object-fit: contain; animation: heartBeat 3.6s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(201,247,90,.22)); }
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.045); } 28% { transform: scale(1); } 42% { transform: scale(1.03); } 56% { transform: scale(1); } }
+.orb-tag { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: spin 28s linear infinite; }
+.orb-tag span { --r: -196px; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) translateY(var(--r)); font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); background: rgba(10,12,16,.82); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; white-space: nowrap; backdrop-filter: blur(6px); animation: spinR 28s linear infinite reverse; }
+@keyframes spinR { to { rotate: 360deg; } }
+.orb-tag.t2 { animation-duration: 36s; animation-direction: reverse; animation-delay: -12s; }
+.orb-tag.t2 span { --r: -160px; animation-duration: 36s; animation-direction: normal; animation-delay: -12s; }
+.orb-tag.t3 { animation-duration: 44s; animation-delay: -14.6s; }
+.orb-tag.t3 span { --r: -188px; animation-duration: 44s; animation-delay: -14.6s; }
+.scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 3; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim-2); }
+.scroll-cue i { display: block; width: 1px; height: 28px; background: linear-gradient(180deg, var(--acid), transparent); animation: cue 2.2s var(--ease) infinite; }
+@keyframes cue { 0% { transform: scaleY(.2); transform-origin: top; opacity: 0; } 40% { opacity: 1; } 100% { transform: scaleY(1); transform-origin: top; opacity: 0; } }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-art { order: -1; min-height: 0; margin-top: 8px; }
+  .orb { width: min(64vw, 250px); }
+  .orb-tag span { font-size: 8px; padding: 4px 7px; }
+  .orb-tag.t1 span { --r: -112px; }
+  .orb-tag.t2 span { --r: -92px; }
+  .orb-tag.t3 span { --r: -104px; }
+  .hero { padding-top: 104px; }
+  .scroll-cue { display: none; }
+}
+
+/* ---------- marquee ---------- */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; background: rgba(255,255,255,.018); padding: 12px 0; position: relative; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 38px; width: max-content; animation: slide 44s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim-2); white-space: nowrap; display: flex; align-items: center; gap: 38px; }
+.marquee span::after { content: "✳"; color: var(--acid); font-size: 11px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- reveal ---------- */
+[data-rv] { opacity: 0; transform: translateY(20px); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: calc(var(--i, 0) * 55ms); }
+[data-rv].is-in { opacity: 1; transform: none; }
+
+/* ---------- fact cards ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.card { position: relative; overflow: hidden; background: linear-gradient(170deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: border-color .4s, transform .5s var(--ease), background .4s; }
+.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(201,247,90,.11), transparent 62%); transition: opacity .5s; }
+.card:hover { border-color: rgba(201,247,90,.3); transform: translateY(-3px); }
+.card:hover::before { opacity: 1; }
+.card-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(201,247,90,.08); border: 1px solid rgba(201,247,90,.24); margin-bottom: 16px; }
+.card-icon svg { width: 21px; height: 21px; stroke: var(--acid); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; letter-spacing: -.015em; margin: 0 0 8px; line-height: 1.12; }
+.card p { color: var(--dim); font-size: 14px; margin: 0; line-height: 1.62; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
+.tags span { font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); background: rgba(255,255,255,.05); border-radius: 5px; padding: 3px 6px; }
+
+/* ---------- harm cards ---------- */
+.harm-card { position: relative; overflow: hidden; background: rgba(255,255,255,.022); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 22px; transition: border-color .4s, transform .45s var(--ease), background .4s; }
+.harm-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--acid), rgba(255,93,98,.7)); transform: scaleY(.15); transform-origin: top; transition: transform .8s var(--ease); }
+.harm-card.is-in::before { transform: scaleY(1); }
+.harm-card:hover { border-color: rgba(201,247,90,.28); transform: translateY(-2px); background: rgba(255,255,255,.035); }
+.harm-top { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; }
+.harm-num { font-family: var(--mono); font-size: 10px; color: var(--acid); border: 1px solid rgba(201,247,90,.32); border-radius: 7px; padding: 3px 6px; flex: none; }
+.harm-card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; letter-spacing: -.01em; margin: 0; line-height: 1.15; }
+.harm-card p { color: var(--dim); font-size: 13.8px; margin: 0; line-height: 1.62; }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.02); width: fit-content; max-width: 100%; }
+.tabs button { cursor: pointer; border: 0; background: none; color: var(--dim); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 15px; border-radius: 999px; transition: background .3s, color .3s; }
+.tabs button:hover { color: var(--bone); }
+.tabs button[aria-selected="true"] { background: var(--acid); color: #0A0C10; font-weight: 700; }
+.panel { display: none; animation: panelIn .55s var(--ease); }
+.panel.is-on { display: block; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .panel-grid { grid-template-columns: 1fr; } }
+.panel-lead { color: var(--dim); font-size: 15.5px; margin: 0 0 18px; max-width: 60ch; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.points li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 11px; padding: 13px 14px; background: rgba(255,255,255,.022); border: 1px solid var(--line); border-radius: 13px; transition: border-color .3s, transform .35s var(--ease); }
+.points li:hover { border-color: var(--line-2); transform: translateX(2px); }
+.points i { font-family: var(--mono); font-size: 9.5px; font-style: normal; color: var(--acid); border: 1px solid rgba(201,247,90,.3); border-radius: 6px; height: 22px; display: grid; place-items: center; margin-top: 1px; }
+.points b { display: block; font-size: 13.8px; font-weight: 550; color: var(--bone); margin-bottom: 2px; }
+.points span { display: block; font-size: 13px; color: var(--dim); line-height: 1.55; }
+.side { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: linear-gradient(170deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+.side-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.side-k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(255,179,69,.7); }
+.side p { margin: 0; color: var(--dim); font-size: 13.8px; line-height: 1.62; }
+.side-note { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--dim-2); font-size: 12.5px; }
+
+/* ---------- harm reduction ---------- */
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
+.principle { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: rgba(255,255,255,.022); transition: border-color .4s, transform .4s var(--ease); }
+.principle:hover { border-color: rgba(201,247,90,.3); transform: translateY(-2px); }
+.principle h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acid); margin: 0 0 9px; }
+.principle p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.62; }
+.disclaimer { margin-top: 16px; border: 1px solid rgba(255,93,98,.35); background: rgba(255,93,98,.055); border-radius: 16px; padding: 17px 19px; }
+.disclaimer b { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--blood); margin-bottom: 6px; }
+.disclaimer p { margin: 0; color: #E8CFCF; font-size: 13px; line-height: 1.6; }
+
+/* ---------- help ---------- */
+.help-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .help-grid { grid-template-columns: 1fr; } }
+.urgent { border: 1px solid rgba(255,93,98,.38); background: rgba(255,93,98,.06); border-radius: 18px; padding: 21px; }
+.urgent h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; margin: 0 0 13px; color: #FFD9D9; }
+.urgent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.urgent li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; color: #E8CFCF; font-size: 13.6px; line-height: 1.55; }
+.urgent li::before { content: "!"; width: 17px; height: 17px; border-radius: 50%; background: rgba(255,93,98,.22); border: 1px solid rgba(255,93,98,.55); color: var(--blood); font-family: var(--mono); font-size: 10px; font-weight: 700; display: grid; place-items: center; margin-top: 2px; }
+.urgent .unote { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,93,98,.25); color: #FFD9D9; font-size: 12.8px; }
+.stack { display: grid; gap: 14px; }
+.talk { border: 1px solid var(--line); border-radius: 18px; padding: 21px; background: rgba(255,255,255,.025); }
+.talk h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; margin: 0 0 12px; }
+.talk p { margin: 0 0 10px; color: var(--dim); font-size: 13.8px; line-height: 1.62; }
+.talk p:last-child { margin-bottom: 0; }
+.good { border: 1px solid rgba(201,247,90,.26); background: rgba(201,247,90,.045); border-radius: 18px; padding: 20px 21px; }
+.good h3 { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--acid); margin: 0 0 8px; }
+.good p { margin: 0; color: var(--dim); font-size: 13.8px; line-height: 1.62; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: relative; z-index: 2; background: rgba(7,8,10,.6); }
+.foot { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: flex-start; }
+.foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.foot p { color: var(--dim-2); font-size: 12px; margin: 4px 0 0; max-width: 64ch; line-height: 1.6; }
+.foot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+@media (max-width: 620px) { .foot { flex-direction: column; } .foot-right { align-items: flex-start; } }
+.foot-link { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--acid); border-bottom: 1px solid rgba(201,247,90,.35); }
+.foot-link:hover { border-color: var(--acid); }
+
+/* ---------- gate / modal ---------- */
+.gate { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(4,5,7,.76); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.gate.is-on { opacity: 1; pointer-events: auto; }
+.gate-box { width: 100%; max-width: 420px; background: linear-gradient(170deg, #11151c, #0a0c10); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 24px 22px; position: relative; box-shadow: 0 40px 100px -30px #000; transform: translateY(14px) scale(.98); transition: transform .45s var(--spring); }
+.gate.is-on .gate-box { transform: none; }
+.gate-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); cursor: pointer; display: grid; place-items: center; color: var(--dim); transition: background .3s, color .3s; }
+.gate-x:hover { background: rgba(255,255,255,.09); color: var(--bone); }
+.gate-x svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+.gate-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(150deg, var(--acid), var(--acid-2)); color: #0A0C10; font-family: var(--mono); font-weight: 700; margin-bottom: 16px; }
+.gate h2 { font-family: var(--serif); font-weight: 400; font-size: 29px; letter-spacing: -.02em; margin: 0 0 6px; }
+.gate-sub { color: var(--dim); font-size: 13.5px; margin: 0 0 20px; }
+.gf { margin-bottom: 13px; }
+.gf label { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--dim-2); margin-bottom: 6px; }
+.gf input { width: 100%; border: 1px solid var(--line-2); background: rgba(255,255,255,.035); color: var(--bone); border-radius: 11px; padding: 12px 13px; font: inherit; font-size: 15px; outline: none; transition: border-color .3s, background .3s; }
+.gf input:focus { border-color: rgba(201,247,90,.55); background: rgba(255,255,255,.055); }
+.gmsg { font-size: 13px; margin: 10px 0 0; padding: 9px 11px; border-radius: 9px; }
+.gmsg.is-err { color: #FFD0D2; background: rgba(255,93,98,.11); border: 1px solid rgba(255,93,98,.35); }
+.gmsg.is-ok { color: var(--acid); background: rgba(201,247,90,.07); border: 1px solid rgba(201,247,90,.28); }
+.gsubmit { width: 100%; margin-top: 15px; justify-content: center; border: 0; }
+.gsubmit[disabled] { opacity: .6; cursor: wait; }
+.gnote { color: var(--dim-2); font-size: 11.8px; line-height: 1.55; margin: 14px 0 0; }
+
+/* ---------- veil ---------- */
+.veil { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #060708; opacity: 0; pointer-events: none; transition: opacity .35s ease; text-align: center; padding: 24px; }
+.veil.is-on { opacity: 1; pointer-events: auto; }
+.veil-in { display: grid; justify-items: center; gap: 14px; }
+.veil-ring { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(201,247,90,.18); border-top-color: var(--acid); animation: spin 0.9s linear infinite; }
+.veil b { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: -.015em; }
+.veil span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  [data-rv] { opacity: 1; transform: none; }
+  .hero h1 .ln > span { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="head" id="head">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true">V</span>
+    <span class="bname" data-i="brand">Vaybolik</span>
+    <span class="btag" data-i="brandTag">Public education</span>
+  </a>
+  <nav class="nav" data-iaria="nav.aria" aria-label="Sections">
+    <a href="#facts" data-i="nav.facts">The facts</a>
+    <a href="#harm" data-i="nav.harm">How they harm</a>
+    <a href="#types" data-i="nav.types">A closer look</a>
+    <a href="#reduce" data-i="nav.reduce">Harm reduction</a>
+    <a href="#help" data-i="nav.help">Getting help</a>
+  </nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language" data-iaria="lang.aria">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <button class="signin" type="button" data-open-gate data-ia="signin" aria-label="Member sign in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span data-i="signin">Member sign in</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i="hero.eyebrow">Public education · Harm reduction · No products for sale</span></p>
+        <h1>
+          <span class="ln"><span data-i="hero.t1">The shortcut</span></span>
+          <span class="ln"><span data-i="hero.t2">is not <em>free</em>.</span></span>
+        </h1>
+        <p class="hero-lede" data-i="hero.lede">Steroids, SARMs and peptides are sold online as a fast way to change your body. This page explains what the research says about the harm they can cause — plainly, without judgement, and without selling anything.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#facts">
+            <span data-i="hero.cta1">Read the facts</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-6-6m6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-ghost" type="button" data-open-gate>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span data-i="hero.cta2">Member sign in</span>
+          </button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt data-i="hero.s1">Classes explained</dt><dd data-count="3">3</dd></div>
+          <div><dt data-i="hero.s2">Body systems at risk</dt><dd data-count="6">6</dd></div>
+          <div><dt data-i="hero.s3">Products sold here</dt><dd data-count="0">0</dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero-art" aria-hidden="true">
+        <div class="orb">
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="orb-core"><img class="heart-img" src="data:image/webp;base64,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" alt="" width="512" height="512" decoding="async"></div>
+          <div class="orb-tag t1"><span data-i="art.heart">Heart</span></div>
+          <div class="orb-tag t2"><span data-i="art.liver">Liver</span></div>
+          <div class="orb-tag t3"><span data-i="art.hormones">Hormones</span></div>
+        </div>
+      </aside>
+    </div>
+    <a class="scroll-cue" href="#facts"><span data-i="scroll">Scroll</span><i></i></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span data-i="mq.1">Not medical advice</span><span data-i="mq.2">No dosing advice</span><span data-i="mq.3">No products for sale</span>
+      <span data-i="mq.4">Evidence, not hype</span><span data-i="mq.5">Harm reduction saves lives</span><span data-i="mq.6">No judgement</span>
+      <span data-i="mq.1">Not medical advice</span><span data-i="mq.2">No dosing advice</span><span data-i="mq.3">No products for sale</span>
+      <span data-i="mq.4">Evidence, not hype</span><span data-i="mq.5">Harm reduction saves lives</span><span data-i="mq.6">No judgement</span>
+    </div>
+  </div>
+
+  <section class="section" id="facts">
+    <div class="wrap">
+      <header class="sec-head" data-rv>
+        <p class="sec-num" data-i="facts.num">01 — The facts</p>
+        <h2 class="sec-title" data-i="facts.t">Three names, <em>one promise.</em></h2>
+        <p class="sec-lede" data-i="facts.lede">They are marketed with the same words: stronger, leaner, faster. The evidence tells a more careful story.</p>
+      </header>
+      <div class="grid3">
+        <article class="card" data-rv style="--i:0">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M7 4h10M9 4v5.5L5.4 17a2.6 2.6 0 0 0 2.3 3.8h8.6a2.6 2.6 0 0 0 2.3-3.8L15 9.5V4"/><path d="M7.4 15h9.2"/></svg></div>
+          <h3 data-i="f.st.title">Anabolic steroids</h3>
+          <p data-i="f.st.body">Lab-made versions of testosterone. They build muscle, but they also reshape blood pressure, cholesterol, the heart, the liver and the body's own hormone system.</p>
+          <div class="tags"><span data-i="tag.heart">Heart</span><span data-i="tag.liver">Liver</span><span data-i="tag.hormones">Hormones</span><span data-i="tag.mood">Mood</span></div>
+        </article>
+        <article class="card" data-rv style="--i:1">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div>
+          <h3 data-i="f.sa.title">SARMs</h3>
+          <p data-i="f.sa.body">Selective androgen receptor modulators. Sold as 'research chemicals' or 'not for human use'. None is approved for human use, and safety data are thin.</p>
+          <div class="tags"><span data-i="tag.liver">Liver</span><span data-i="tag.chol">Cholesterol</span><span data-i="tag.hormones">Hormones</span></div>
+        </article>
+        <article class="card" data-rv style="--i:2">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 12c3-6 5 6 8 0s5 6 8 0"/></svg></div>
+          <h3 data-i="f.pe.title">Peptides</h3>
+          <p data-i="f.pe.body">Short chains of amino acids. Some are real medicines used by doctors; most sold online are unapproved, unregulated and have no solid safety data for healthy people.</p>
+          <div class="tags"><span data-i="tag.immune">Immune reaction</span><span data-i="tag.sugar">Blood sugar</span><span data-i="tag.long">Unknown long-term</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="harm">
+    <div class="wrap">
+      <header class="sec-head" data-rv>
+        <p class="sec-num" data-i="harm.num">02 — How they harm</p>
+        <h2 class="sec-title" data-i="harm.t">What the body <em>pays.</em></h2>
+        <p class="sec-lede" data-i="harm.lede">Damage often builds quietly. Blood tests can look normal while the heart and liver are already under strain. Here is what the research reports.</p>
+      </header>
+      <div class="grid2">
+        <article class="harm-card" data-rv style="--i:0">
+          <div class="harm-top"><span class="harm-num">01</span><h3 data-i="h1.t">Heart and blood vessels</h3></div>
+          <p data-i="h1.b">Steroids and SARMs can raise blood pressure, lower 'good' cholesterol and raise 'bad' cholesterol. Steroids can also thicken the heart muscle. Over time this raises the risk of heart attack, heart failure and stroke.</p>
+        </article>
+        <article class="harm-card" data-rv style="--i:1">
+          <div class="harm-top"><span class="harm-num">02</span><h3 data-i="h2.t">Liver</h3></div>
+          <p data-i="h2.b">Many oral steroids and several SARMs are linked to liver injury: rising liver enzymes, cholestatic jaundice (yellow skin and eyes), and, rarely, liver tumours. Damage can appear with no warning signs.</p>
+        </article>
+        <article class="harm-card" data-rv style="--i:2">
+          <div class="harm-top"><span class="harm-num">03</span><h3 data-i="h3.t">Hormones and fertility</h3></div>
+          <p data-i="h3.b">The body stops making its own testosterone. That can mean smaller testicles, low sperm count, infertility, low sex drive, erectile problems, acne and breast tissue growth. Some effects last after stopping.</p>
+        </article>
+        <article class="harm-card" data-rv style="--i:3">
+          <div class="harm-top"><span class="harm-num">04</span><h3 data-i="h4.t">Mind and mood</h3></div>
+          <p data-i="h4.b">Steroids are linked to irritability, aggression, mania and depression. Coming off can bring a long low mood. SARMs and peptides are not free of mood effects either — they are simply less studied.</p>
+        </article>
+        <article class="harm-card" data-rv style="--i:4">
+          <div class="harm-top"><span class="harm-num">05</span><h3 data-i="h5.t">Needles and infection</h3></div>
+          <p data-i="h5.b">Vials bought online can carry bacteria or fungi. Injecting can cause abscesses, blood poisoning, HIV and hepatitis B or C. Sharing needles or reusing them multiplies the risk.</p>
+        </article>
+        <article class="harm-card" data-rv style="--i:5">
+          <div class="harm-top"><span class="harm-num">06</span><h3 data-i="h6.t">Unknown long-term effects</h3></div>
+          <p data-i="h6.b">Growth-hormone peptides and some peptides raise IGF-1, a growth signal. High IGF-1 is linked to cancer risk. For SARMs and most peptides, nobody knows the long-term effects, because they were never studied for safe use.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="types">
+    <div class="wrap">
+      <header class="sec-head" data-rv>
+        <p class="sec-num" data-i="types.num">03 — A closer look</p>
+        <h2 class="sec-title" data-i="types.t">Different names, <em>same unknowns.</em></h2>
+        <p class="sec-lede" data-i="types.lede">The law calls them different things. Your body does not always make that distinction.</p>
+      </header>
+
+      <div class="tabs" role="tablist" data-iaria="types.tabsAria" aria-label="Substance classes">
+        <button type="button" role="tab" id="tab-st" aria-controls="p-st" aria-selected="true" data-tab="st" data-i="tab.st">Anabolic steroids</button>
+        <button type="button" role="tab" id="tab-sa" aria-controls="p-sa" aria-selected="false" data-tab="sa" data-i="tab.sa">SARMs</button>
+        <button type="button" role="tab" id="tab-pe" aria-controls="p-pe" aria-selected="false" data-tab="pe" data-i="tab.pe">Peptides</button>
+      </div>
+
+      <div class="panel is-on" id="p-st" role="tabpanel" aria-labelledby="tab-st" data-panel="st">
+        <div class="panel-grid">
+          <div>
+            <p class="panel-lead" data-i="p.st.lead">Anabolic steroids are synthetic versions of the male sex hormone testosterone. Some are prescribed by doctors for specific conditions, at carefully monitored doses. Outside that setting they are bought on the black market, where purity is unknown and labels often lie.</p>
+            <ul class="points">
+              <li><i>1</i><div><b data-i="p.st.p1">The heart is the main concern.</b><span data-i="p.st.p1b">Blood pressure, cholesterol, thickened heart muscle and blood clots all move in the wrong direction. Heart problems can happen in young, fit people.</span></div></li>
+              <li><i>2</i><div><b data-i="p.st.p2">The liver suffers from oral forms.</b><span data-i="p.st.p2b">Tablets that survive the first pass through the liver are linked to jaundice and liver injury.</span></div></li>
+              <li><i>3</i><div><b data-i="p.st.p3">Your own hormones stop.</b><span data-i="p.st.p3b">Testosterone production shuts down. Recovery can take months, and fertility may be affected.</span></div></li>
+              <li><i>4</i><div><b data-i="p.st.p4">Mental health matters.</b><span data-i="p.st.p4b">Mood swings, aggression and depression are common, on and after a course.</span></div></li>
+            </ul>
+          </div>
+          <aside class="side">
+            <p class="side-k" data-i="side.k">Worth knowing</p>
+            <p data-i="p.st.note">Unregulated means unknown: the vial may be under- or over-dosed, contaminated, or a different drug altogether.</p>
+            <p class="side-note" data-i="side.note">This page gives no doses and no sources to buy, on purpose.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="panel" id="p-sa" role="tabpanel" aria-labelledby="tab-sa" data-panel="sa">
+        <div class="panel-grid">
+          <div>
+            <p class="panel-lead" data-i="p.sa.lead">SARMs were designed to act on androgen receptors in muscle and bone with fewer effects elsewhere. That hope has not become a safe medicine: none is approved for human use, and they are sold only as 'research chemicals'.</p>
+            <ul class="points">
+              <li><i>1</i><div><b data-i="p.sa.p1">Not approved for people.</b><span data-i="p.sa.p1b">There is no pharmacy-grade product and no medical supervision. What you buy is made for laboratory research.</span></div></li>
+              <li><i>2</i><div><b data-i="p.sa.p2">Liver injury is reported.</b><span data-i="p.sa.p2b">Case reports describe jaundice and liver damage in young men using SARMs.</span></div></li>
+              <li><i>3</i><div><b data-i="p.sa.p3">The body's testosterone still drops.</b><span data-i="p.sa.p3b">Suppression, fatigue, low libido and mood changes are reported — the same hormone problem as steroids, with less research.</span></div></li>
+              <li><i>4</i><div><b data-i="p.sa.p4">The heart is not spared.</b><span data-i="p.sa.p4b">Cholesterol changes and raised blood pressure have been seen. Long-term effects are unknown.</span></div></li>
+            </ul>
+          </div>
+          <aside class="side">
+            <p class="side-k" data-i="side.k">Worth knowing</p>
+            <p data-i="p.sa.note">Products labelled as SARMs are often fake, under-dosed, or mixed with real steroids.</p>
+            <p class="side-note" data-i="side.note">This page gives no doses and no sources to buy, on purpose.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="panel" id="p-pe" role="tabpanel" aria-labelledby="tab-pe" data-panel="pe">
+        <div class="panel-grid">
+          <div>
+            <p class="panel-lead" data-i="p.pe.lead">Peptides are short chains of amino acids, the building blocks of proteins. Some peptides are real prescription medicines. Most peptides sold online for muscle, recovery or fat loss are not approved medicines and have no safety data for healthy people.</p>
+            <ul class="points">
+              <li><i>1</i><div><b data-i="p.pe.p1">Growth-hormone peptides turn up growth signals.</b><span data-i="p.pe.p1b">They can raise IGF-1, a hormone linked to cancer risk, and affect blood sugar and insulin.</span></div></li>
+              <li><i>2</i><div><b data-i="p.pe.p2">Side effects are real.</b><span data-i="p.pe.p2b">Swelling, joint pain, numbness, headaches and blood-sugar changes are reported with growth-hormone raising peptides.</span></div></li>
+              <li><i>3</i><div><b data-i="p.pe.p3">Healing peptides are unproven.</b><span data-i="p.pe.p3b">Peptides sold for recovery, like BPC-157 or TB-500, have no solid human safety trials. Reports of immune reactions exist.</span></div></li>
+              <li><i>4</i><div><b data-i="p.pe.p4">Purity is unknown.</b><span data-i="p.pe.p4b">Online powders and vials can be the wrong peptide, the wrong strength, or contaminated.</span></div></li>
+            </ul>
+          </div>
+          <aside class="side">
+            <p class="side-k" data-i="side.k">Worth knowing</p>
+            <p data-i="p.pe.note">A peptide being sold does not mean it has been tested for safety in people.</p>
+            <p class="side-note" data-i="side.note">This page gives no doses and no sources to buy, on purpose.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reduce">
+    <div class="wrap">
+      <header class="sec-head" data-rv>
+        <p class="sec-num" data-i="reduce.num">04 — Harm reduction</p>
+        <h2 class="sec-title" data-i="reduce.t">Facts save lives. <em>Shame does not.</em></h2>
+        <p class="sec-lede" data-i="reduce.lede">Harm reduction is a simple idea: meet people where they are, give honest information, and help reduce the damage — without pretending using is safe, and without moralising.</p>
+      </header>
+      <div class="principles">
+        <article class="principle" data-rv style="--i:0"><h3 data-i="r1.t">Honest information</h3><p data-i="r1.b">People make better choices when they know the real risks. That is why this page states harms plainly, and gives no doses and no sources to buy.</p></article>
+        <article class="principle" data-rv style="--i:1"><h3 data-i="r2.t">No sale, no promotion</h3><p data-i="r2.b">Nothing here is for sale. This project does not promote or encourage the use of any substance. It condemns illegal use and is for education only.</p></article>
+        <article class="principle" data-rv style="--i:2"><h3 data-i="r3.t">Ask a doctor, not a forum</h3><p data-i="r3.b">Blood pressure, cholesterol, liver tests and hormones should be checked by a doctor. Tell them what you take. They need the truth to treat you.</p></article>
+        <article class="principle" data-rv style="--i:3"><h3 data-i="r4.t">Support, not punishment</h3><p data-i="r4.b">If someone is using, shouting at them does not help. Listening, reducing risk and pointing to health services does.</p></article>
+      </div>
+      <div class="disclaimer" data-rv>
+        <b data-i="disc.t">Disclaimer</b>
+        <p data-i="disc.b">This page is educational and is not medical advice. It is not a prescription or an instruction. If you need medical help, contact a doctor or your local emergency number. The author accepts no responsibility for decisions made from this information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="help">
+    <div class="wrap">
+      <header class="sec-head" data-rv>
+        <p class="sec-num" data-i="help.num">05 — Getting help</p>
+        <h2 class="sec-title" data-i="help.t">When to <em>get help.</em></h2>
+        <p class="sec-lede" data-i="help.lede">Some signs need a doctor quickly. Do not wait and do not hide what you were taking.</p>
+      </header>
+      <div class="help-grid">
+        <div class="urgent" data-rv>
+          <h3 data-i="help.urgT">Get medical help now</h3>
+          <ul>
+            <li data-i="help.u1">Chest pain, shortness of breath, or a racing or irregular heartbeat.</li>
+            <li data-i="help.u2">Yellow skin or eyes, dark urine, or severe belly pain.</li>
+            <li data-i="help.u3">A hot, swollen, red injection site with fever — signs of infection.</li>
+            <li data-i="help.u4">Sudden severe mood change, or thoughts of harming yourself.</li>
+            <li data-i="help.u5">A headache with blurred vision or vomiting after hormones or peptides.</li>
+          </ul>
+          <p class="unote" data-i="help.urgNote">Call your local emergency number. Take the vial or packet with you if you can.</p>
+        </div>
+        <div class="stack">
+          <div class="talk" data-rv style="--i:1">
+            <h3 data-i="help.talkT">Talking to a doctor</h3>
+            <p data-i="help.t1">Be honest about what you take. Medical information is confidential in most countries, and your doctor can only help with the real picture.</p>
+            <p data-i="help.t2">Ask for blood pressure, cholesterol, liver and hormone checks.</p>
+            <p data-i="help.t3">You can ask for help reducing or stopping safely — stopping suddenly can also have side effects.</p>
+          </div>
+          <div class="good" data-rv style="--i:2">
+            <h3 data-i="help.helpT">Free and confidential</h3>
+            <p data-i="help.helpB">Many countries have free, confidential drug and alcohol services. Ask a health centre or a local harm-reduction service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true">V</span><span class="bname" data-i="brand">Vaybolik</span></div>
+        <p data-i="foot.note">Educational harm-reduction reference · Not medical advice · No products for sale</p>
+        <p data-i="foot.legal">This project does not promote, encourage or condone the use of any substance. It is for education and harm reduction only.</p>
+      </div>
+      <div class="foot-right">
+        <button class="foot-link" type="button" data-open-gate data-i="signin">Member sign in</button>
+        <p data-i="foot.copy">© 2027 Vaybolik</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="gate" id="gate" aria-hidden="true">
+  <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button class="gate-x" type="button" id="gate-x" data-ia="gate.close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="gate-mark" aria-hidden="true">V</div>
+    <h2 id="gate-title" data-i="gate.title">Member access</h2>
+    <p class="gate-sub" data-i="gate.sub">Sign in with your username or email.</p>
+    <form id="gate-form" novalidate autocomplete="on">
+      <div class="gf">
+        <label for="g-id" data-i="gate.idLabel">Username or email</label>
+        <input id="g-id" name="g-id" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" data-ip="gate.idPh" placeholder="your_username">
+      </div>
+      <div class="gf">
+        <label for="g-pw" data-i="gate.pwLabel">Password</label>
+        <input id="g-pw" name="g-pw" type="password" autocomplete="current-password">
+      </div>
+      <p class="gmsg" id="gate-msg" role="status" aria-live="polite" hidden></p>
+      <button class="btn btn-primary gsubmit" type="submit" id="gate-submit"><span data-i="gate.submit">Sign in</span></button>
+    </form>
+    <p class="gnote" data-i="gate.note">Accounts are created by invitation only. This is not a sign-up page.</p>
+  </div>
+</div>
+
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="veil-in">
+    <div class="veil-ring" aria-hidden="true"></div>
+    <b data-i="gate.opening">Opening the Almanac…</b>
+    <span data-i="gate.openingSub">Checking your private access</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- translations (EN / FR / RU) ---------- */
+  var I18N = {
+    en: {
+      "meta.title": "Vaybolik — Harm reduction education",
+      "meta.desc": "Public education about the harms of anabolic steroids, SARMs and peptides. Not medical advice. No products for sale.",
+      "brand": "Vaybolik", "brandTag": "Public education",
+      "nav.aria": "Sections", "nav.facts": "The facts", "nav.harm": "How they harm", "nav.types": "A closer look", "nav.reduce": "Harm reduction", "nav.help": "Getting help",
+      "lang.aria": "Language", "signin": "Member sign in",
+      "hero.eyebrow": "Public education · Harm reduction · No products for sale",
+      "hero.t1": "The shortcut", "hero.t2": "is not <em>free</em>.",
+      "hero.lede": "Steroids, SARMs and peptides are sold online as a fast way to change your body. This page explains what the research says about the harm they can cause — plainly, without judgement, and without selling anything.",
+      "hero.cta1": "Read the facts", "hero.cta2": "Member sign in",
+      "hero.s1": "Classes explained", "hero.s2": "Body systems at risk", "hero.s3": "Products sold here",
+      "art.heart": "Heart", "art.liver": "Liver", "art.hormones": "Hormones", "scroll": "Scroll",
+      "mq.1": "Not medical advice", "mq.2": "No dosing advice", "mq.3": "No products for sale", "mq.4": "Evidence, not hype", "mq.5": "Harm reduction saves lives", "mq.6": "No judgement",
+      "facts.num": "01 — The facts", "facts.t": "Three names, <em>one promise.</em>", "facts.lede": "They are marketed with the same words: stronger, leaner, faster. The evidence tells a more careful story.",
+      "f.st.title": "Anabolic steroids",
+      "f.st.body": "Lab-made versions of testosterone. They build muscle, but they also reshape blood pressure, cholesterol, the heart, the liver and the body's own hormone system.",
+      "f.sa.title": "SARMs",
+      "f.sa.body": "Selective androgen receptor modulators. Sold as 'research chemicals' or 'not for human use'. None is approved for human use, and safety data are thin.",
+      "f.pe.title": "Peptides",
+      "f.pe.body": "Short chains of amino acids. Some are real medicines used by doctors; most sold online are unapproved, unregulated and have no solid safety data for healthy people.",
+      "tag.heart": "Heart", "tag.liver": "Liver", "tag.hormones": "Hormones", "tag.mood": "Mood", "tag.chol": "Cholesterol", "tag.immune": "Immune reaction", "tag.sugar": "Blood sugar", "tag.long": "Unknown long-term",
+      "harm.num": "02 — How they harm", "harm.t": "What the body <em>pays.</em>", "harm.lede": "Damage often builds quietly. Blood tests can look normal while the heart and liver are already under strain. Here is what the research reports.",
+      "h1.t": "Heart and blood vessels", "h1.b": "Steroids and SARMs can raise blood pressure, lower 'good' cholesterol and raise 'bad' cholesterol. Steroids can also thicken the heart muscle. Over time this raises the risk of heart attack, heart failure and stroke.",
+      "h2.t": "Liver", "h2.b": "Many oral steroids and several SARMs are linked to liver injury: rising liver enzymes, cholestatic jaundice (yellow skin and eyes), and, rarely, liver tumours. Damage can appear with no warning signs.",
+      "h3.t": "Hormones and fertility", "h3.b": "The body stops making its own testosterone. That can mean smaller testicles, low sperm count, infertility, low sex drive, erectile problems, acne and breast tissue growth. Some effects last after stopping.",
+      "h4.t": "Mind and mood", "h4.b": "Steroids are linked to irritability, aggression, mania and depression. Coming off can bring a long low mood. SARMs and peptides are not free of mood effects either — they are simply less studied.",
+      "h5.t": "Needles and infection", "h5.b": "Vials bought online can carry bacteria or fungi. Injecting can cause abscesses, blood poisoning, HIV and hepatitis B or C. Sharing needles or reusing them multiplies the risk.",
+      "h6.t": "Unknown long-term effects", "h6.b": "Growth-hormone peptides and some peptides raise IGF-1, a growth signal. High IGF-1 is linked to cancer risk. For SARMs and most peptides, nobody knows the long-term effects, because they were never studied for safe use.",
+      "types.num": "03 — A closer look", "types.t": "Different names, <em>same unknowns.</em>", "types.lede": "The law calls them different things. Your body does not always make that distinction.",
+      "types.tabsAria": "Substance classes", "tab.st": "Anabolic steroids", "tab.sa": "SARMs", "tab.pe": "Peptides",
+      "p.st.lead": "Anabolic steroids are synthetic versions of the male sex hormone testosterone. Some are prescribed by doctors for specific conditions, at carefully monitored doses. Outside that setting they are bought on the black market, where purity is unknown and labels often lie.",
+      "p.st.p1": "The heart is the main concern.", "p.st.p1b": "Blood pressure, cholesterol, thickened heart muscle and blood clots all move in the wrong direction. Heart problems can happen in young, fit people.",
+      "p.st.p2": "The liver suffers from oral forms.", "p.st.p2b": "Tablets that survive the first pass through the liver are linked to jaundice and liver injury.",
+      "p.st.p3": "Your own hormones stop.", "p.st.p3b": "Testosterone production shuts down. Recovery can take months, and fertility may be affected.",
+      "p.st.p4": "Mental health matters.", "p.st.p4b": "Mood swings, aggression and depression are common, on and after a course.",
+      "p.st.note": "Unregulated means unknown: the vial may be under- or over-dosed, contaminated, or a different drug altogether.",
+      "p.sa.lead": "SARMs were designed to act on androgen receptors in muscle and bone with fewer effects elsewhere. That hope has not become a safe medicine: none is approved for human use, and they are sold only as 'research chemicals'.",
+      "p.sa.p1": "Not approved for people.", "p.sa.p1b": "There is no pharmacy-grade product and no medical supervision. What you buy is made for laboratory research.",
+      "p.sa.p2": "Liver injury is reported.", "p.sa.p2b": "Case reports describe jaundice and liver damage in young men using SARMs.",
+      "p.sa.p3": "The body's testosterone still drops.", "p.sa.p3b": "Suppression, fatigue, low libido and mood changes are reported — the same hormone problem as steroids, with less research.",
+      "p.sa.p4": "The heart is not spared.", "p.sa.p4b": "Cholesterol changes and raised blood pressure have been seen. Long-term effects are unknown.",
+      "p.sa.note": "Products labelled as SARMs are often fake, under-dosed, or mixed with real steroids.",
+      "p.pe.lead": "Peptides are short chains of amino acids, the building blocks of proteins. Some peptides are real prescription medicines. Most peptides sold online for muscle, recovery or fat loss are not approved medicines and have no safety data for healthy people.",
+      "p.pe.p1": "Growth-hormone peptides turn up growth signals.", "p.pe.p1b": "They can raise IGF-1, a hormone linked to cancer risk, and affect blood sugar and insulin.",
+      "p.pe.p2": "Side effects are real.", "p.pe.p2b": "Swelling, joint pain, numbness, headaches and blood-sugar changes are reported with growth-hormone raising peptides.",
+      "p.pe.p3": "Healing peptides are unproven.", "p.pe.p3b": "Peptides sold for recovery, like BPC-157 or TB-500, have no solid human safety trials. Reports of immune reactions exist.",
+      "p.pe.p4": "Purity is unknown.", "p.pe.p4b": "Online powders and vials can be the wrong peptide, the wrong strength, or contaminated.",
+      "p.pe.note": "A peptide being sold does not mean it has been tested for safety in people.",
+      "side.k": "Worth knowing", "side.note": "This page gives no doses and no sources to buy, on purpose.",
+      "reduce.num": "04 — Harm reduction", "reduce.t": "Facts save lives. <em>Shame does not.</em>", "reduce.lede": "Harm reduction is a simple idea: meet people where they are, give honest information, and help reduce the damage — without pretending using is safe, and without moralising.",
+      "r1.t": "Honest information", "r1.b": "People make better choices when they know the real risks. That is why this page states harms plainly, and gives no doses and no sources to buy.",
+      "r2.t": "No sale, no promotion", "r2.b": "Nothing here is for sale. This project does not promote or encourage the use of any substance. It condemns illegal use and is for education only.",
+      "r3.t": "Ask a doctor, not a forum", "r3.b": "Blood pressure, cholesterol, liver tests and hormones should be checked by a doctor. Tell them what you take. They need the truth to treat you.",
+      "r4.t": "Support, not punishment", "r4.b": "If someone is using, shouting at them does not help. Listening, reducing risk and pointing to health services does.",
+      "disc.t": "Disclaimer", "disc.b": "This page is educational and is not medical advice. It is not a prescription or an instruction. If you need medical help, contact a doctor or your local emergency number. The author accepts no responsibility for decisions made from this information.",
+      "help.num": "05 — Getting help", "help.t": "When to <em>get help.</em>", "help.lede": "Some signs need a doctor quickly. Do not wait and do not hide what you were taking.",
+      "help.urgT": "Get medical help now",
+      "help.u1": "Chest pain, shortness of breath, or a racing or irregular heartbeat.",
+      "help.u2": "Yellow skin or eyes, dark urine, or severe belly pain.",
+      "help.u3": "A hot, swollen, red injection site with fever — signs of infection.",
+      "help.u4": "Sudden severe mood change, or thoughts of harming yourself.",
+      "help.u5": "A headache with blurred vision or vomiting after hormones or peptides.",
+      "help.urgNote": "Call your local emergency number. Take the vial or packet with you if you can.",
+      "help.talkT": "Talking to a doctor",
+      "help.t1": "Be honest about what you take. Medical information is confidential in most countries, and your doctor can only help with the real picture.",
+      "help.t2": "Ask for blood pressure, cholesterol, liver and hormone checks.",
+      "help.t3": "You can ask for help reducing or stopping safely — stopping suddenly can also have side effects.",
+      "help.helpT": "Free and confidential",
+      "help.helpB": "Many countries have free, confidential drug and alcohol services. Ask a health centre or a local harm-reduction service.",
+      "foot.note": "Educational harm-reduction reference · Not medical advice · No products for sale",
+      "foot.legal": "This project does not promote, encourage or condone the use of any substance. It is for education and harm reduction only.",
+      "foot.copy": "© 2027 Vaybolik",
+      "gate.title": "Member access", "gate.sub": "Sign in with your username or email.", "gate.idLabel": "Username or email", "gate.idPh": "your_username", "gate.pwLabel": "Password", "gate.submit": "Sign in", "gate.busy": "Signing in…", "gate.close": "Close",
+      "gate.note": "Accounts are created by invitation only. This is not a sign-up page.",
+      "gate.e.needId": "Enter your username or email.", "gate.e.needPw": "Enter your password.", "gate.e.creds": "Wrong username or password.", "gate.e.net": "No connection. Try again.", "gate.e.rate": "Too many attempts. Wait a minute and try again.", "gate.e.fail": "Sign-in failed. Try again.", "gate.e.page": "Could not open the Almanac. Try again.",
+      "gate.opening": "Opening the Almanac…", "gate.openingSub": "Checking your private access"
+    },
+    fr: {
+      "meta.title": "Vaybolik — Éducation et réduction des risques",
+      "meta.desc": "Information publique sur les risques des stéroïdes anabolisants, des SARMs et des peptides. Pas un avis médical. Aucun produit en vente.",
+      "brand": "Vaybolik", "brandTag": "Éducation publique",
+      "nav.aria": "Sections", "nav.facts": "Les faits", "nav.harm": "Les risques", "nav.types": "En détail", "nav.reduce": "Réduction des risques", "nav.help": "Chercher de l'aide",
+      "lang.aria": "Langue", "signin": "Espace membre",
+      "hero.eyebrow": "Éducation publique · Réduction des risques · Aucun produit en vente",
+      "hero.t1": "Le raccourci", "hero.t2": "n'est pas <em>gratuit</em>.",
+      "hero.lede": "Stéroïdes, SARMs et peptides sont vendus en ligne comme un moyen rapide de transformer son corps. Cette page explique ce que dit la recherche sur les dommages qu'ils peuvent causer — simplement, sans jugement, et sans rien vendre.",
+      "hero.cta1": "Lire les faits", "hero.cta2": "Espace membre",
+      "hero.s1": "Classes expliquées", "hero.s2": "Systèmes du corps en danger", "hero.s3": "Produits vendus ici",
+      "art.heart": "Cœur", "art.liver": "Foie", "art.hormones": "Hormones", "scroll": "Défiler",
+      "mq.1": "Pas un avis médical", "mq.2": "Aucun conseil de dosage", "mq.3": "Aucun produit en vente", "mq.4": "Des preuves, pas du marketing", "mq.5": "La réduction des risques sauve des vies", "mq.6": "Sans jugement",
+      "facts.num": "01 — Les faits", "facts.t": "Trois noms, <em>une même promesse.</em>", "facts.lede": "On les vend avec les mêmes mots : plus fort, plus sec, plus vite. Les preuves racontent une histoire plus prudente.",
+      "f.st.title": "Stéroïdes anabolisants",
+      "f.st.body": "Des versions de synthèse de la testostérone. Ils font grossir les muscles, mais ils modifient aussi la tension, le cholestérol, le cœur, le foie et le système hormonal du corps.",
+      "f.sa.title": "SARMs",
+      "f.sa.body": "Modulateurs sélectifs des récepteurs androgéniques. Vendus comme « produits de recherche » ou « non destinés à l'humain ». Aucun n'est approuvé pour l'humain, et les données de sécurité sont minces.",
+      "f.pe.title": "Peptides",
+      "f.pe.body": "De courtes chaînes d'acides aminés. Certains sont de vrais médicaments prescrits par des médecins ; la plupart de ceux vendus en ligne ne sont pas approuvés, pas encadrés, et sans données solides pour les personnes en bonne santé.",
+      "tag.heart": "Cœur", "tag.liver": "Foie", "tag.hormones": "Hormones", "tag.mood": "Humeur", "tag.chol": "Cholestérol", "tag.immune": "Réaction immunitaire", "tag.sugar": "Sucre sanguin", "tag.long": "Long terme inconnu",
+      "harm.num": "02 — Les risques", "harm.t": "Ce que le corps <em>paie.</em>", "harm.lede": "Les dommages s'installent souvent en silence. Les analyses peuvent être normales alors que le cœur et le foie souffrent déjà. Voici ce que rapporte la recherche.",
+      "h1.t": "Cœur et vaisseaux", "h1.b": "Stéroïdes et SARMs peuvent augmenter la tension, baisser le « bon » cholestérol et augmenter le « mauvais ». Les stéroïdes peuvent aussi épaissir le muscle cardiaque. Avec le temps, le risque d'infarctus, d'insuffisance cardiaque et d'AVC augmente.",
+      "h2.t": "Foie", "h2.b": "De nombreux stéroïdes oraux et plusieurs SARMs sont liés à des lésions du foie : enzymes hépatiques élevées, jaunisse (peau et yeux jaunes) et, rarement, tumeurs du foie. Les lésions peuvent apparaître sans signe d'alerte.",
+      "h3.t": "Hormones et fertilité", "h3.b": "Le corps arrête de produire sa propre testostérone. Cela peut donner des testicules plus petits, une baisse des spermatozoïdes, l'infertilité, une baisse de la libido, des troubles de l'érection, de l'acné et une pousse des seins. Certains effets persistent après l'arrêt.",
+      "h4.t": "Esprit et humeur", "h4.b": "Les stéroïdes sont liés à l'irritabilité, l'agressivité, la manie et la dépression. L'arrêt peut provoquer une longue période de déprime. Les SARMs et peptides ne sont pas sans effet sur l'humeur non plus — ils sont simplement moins étudiés.",
+      "h5.t": "Aiguilles et infections", "h5.b": "Des flacons achetés en ligne peuvent contenir des bactéries ou des champignons. L'injection peut causer abcès, infection du sang, VIH et hépatites B ou C. Partager ou réutiliser les aiguilles multiplie le risque.",
+      "h6.t": "Effets à long terme inconnus", "h6.b": "Les peptides de l'hormone de croissance et certains peptides augmentent l'IGF-1, un signal de croissance. Un IGF-1 élevé est associé au risque de cancer. Pour les SARMs et la plupart des peptides, personne ne connaît les effets à long terme : ils n'ont jamais été étudiés pour un usage sûr.",
+      "types.num": "03 — En détail", "types.t": "Noms différents, <em>mêmes inconnues.</em>", "types.lede": "La loi leur donne des noms différents. Votre corps ne fait pas toujours la différence.",
+      "types.tabsAria": "Classes de substances", "tab.st": "Stéroïdes anabolisants", "tab.sa": "SARMs", "tab.pe": "Peptides",
+      "p.st.lead": "Les stéroïdes anabolisants sont des versions synthétiques de la testostérone. Certains sont prescrits par des médecins pour des troubles précis, à des doses suivies de près. Hors de ce cadre, ils s'achètent au marché noir, où la pureté est inconnue et les étiquettes mentent souvent.",
+      "p.st.p1": "Le cœur est le souci principal.", "p.st.p1b": "Tension, cholestérol, épaississement du muscle cardiaque et caillots vont tous dans le mauvais sens. Un problème cardiaque peut toucher des personnes jeunes et sportives.",
+      "p.st.p2": "Le foie souffre des formes orales.", "p.st.p2b": "Les comprimés qui résistent au premier passage par le foie sont liés à la jaunisse et aux lésions hépatiques.",
+      "p.st.p3": "Vos propres hormones s'arrêtent.", "p.st.p3b": "La production de testostérone se coupe. La récupération peut prendre des mois, et la fertilité peut être touchée.",
+      "p.st.p4": "La santé mentale compte.", "p.st.p4b": "Sautes d'humeur, agressivité et dépression sont fréquentes, pendant et après une cure.",
+      "p.st.note": "Non réglementé veut dire inconnu : le flacon peut être sous-dosé, surdosé, contaminé, ou contenir un autre produit.",
+      "p.sa.lead": "Les SARMs ont été conçus pour agir sur les récepteurs androgéniques des muscles et des os avec moins d'effets ailleurs. Cet espoir n'est pas devenu un médicament sûr : aucun n'est approuvé pour l'humain, et ils sont vendus uniquement comme « produits de recherche ».",
+      "p.sa.p1": "Pas approuvés pour l'humain.", "p.sa.p1b": "Il n'existe aucun produit de qualité pharmacie et aucun suivi médical. Ce que vous achetez est fabriqué pour la recherche en laboratoire.",
+      "p.sa.p2": "Des lésions du foie sont rapportées.", "p.sa.p2b": "Des cas décrivent jaunisse et lésions hépatiques chez de jeunes hommes utilisant des SARMs.",
+      "p.sa.p3": "La testostérone du corps baisse quand même.", "p.sa.p3b": "Blocage hormonal, fatigue, baisse de libido et troubles de l'humeur sont rapportés — le même problème que les stéroïdes, avec moins de recherches.",
+      "p.sa.p4": "Le cœur n'est pas épargné.", "p.sa.p4b": "Des changements du cholestérol et une tension élevée ont été observés. Les effets à long terme sont inconnus.",
+      "p.sa.note": "Les produits étiquetés SARMs sont souvent faux, sous-dosés, ou mélangés à de vrais stéroïdes.",
+      "p.pe.lead": "Les peptides sont de courtes chaînes d'acides aminés, les briques des protéines. Certains peptides sont de vrais médicaments sur ordonnance. La plupart des peptides vendus en ligne pour le muscle, la récupération ou la perte de graisse ne sont pas des médicaments approuvés et n'ont pas de données de sécurité pour les personnes en bonne santé.",
+      "p.pe.p1": "Les peptides de l'hormone de croissance activent des signaux de croissance.", "p.pe.p1b": "Ils peuvent augmenter l'IGF-1, une hormone liée au risque de cancer, et perturber le sucre sanguin et l'insuline.",
+      "p.pe.p2": "Les effets secondaires sont réels.", "p.pe.p2b": "Gonflements, douleurs articulaires, engourdissements, maux de tête et variations du sucre sanguin sont rapportés avec les peptides qui augmentent l'hormone de croissance.",
+      "p.pe.p3": "Les peptides de récupération ne sont pas prouvés.", "p.pe.p3b": "Les peptides vendus pour la récupération, comme le BPC-157 ou le TB-500, n'ont pas d'essais solides sur l'humain. Des réactions immunitaires ont été rapportées.",
+      "p.pe.p4": "La pureté est inconnue.", "p.pe.p4b": "Les poudres et flacons en ligne peuvent contenir le mauvais peptide, la mauvaise dose, ou être contaminés.",
+      "p.pe.note": "Ce qu'un peptide soit en vente ne veut pas dire qu'il a été testé pour la sécurité chez l'humain.",
+      "side.k": "Bon à savoir", "side.note": "Cette page ne donne aucune dose et aucune source d'achat, volontairement.",
+      "reduce.num": "04 — Réduction des risques", "reduce.t": "Les faits sauvent des vies. <em>La honte non.</em>", "reduce.lede": "La réduction des risques est une idée simple : aller vers les gens, donner une information honnête et aider à limiter les dégâts — sans prétendre que consommer est sans danger, et sans faire la morale.",
+      "r1.t": "Une information honnête", "r1.b": "On fait de meilleurs choix quand on connaît les vrais risques. C'est pourquoi cette page dit les choses clairement, sans donner de doses ni de sources d'achat.",
+      "r2.t": "Pas de vente, pas de promotion", "r2.b": "Rien ici n'est en vente. Ce projet ne promeut ni n'encourage l'usage d'aucune substance. Il condamne l'usage illégal et sert uniquement à l'éducation.",
+      "r3.t": "Demandez à un médecin, pas à un forum", "r3.b": "Tension, cholestérol, bilan hépatique et hormones doivent être contrôlés par un médecin. Dites-lui ce que vous prenez. Il a besoin de la vérité pour vous soigner.",
+      "r4.t": "Du soutien, pas une punition", "r4.b": "Si quelqu'un consomme, crier ne sert à rien. Écouter, réduire les risques et orienter vers les services de santé, oui.",
+      "disc.t": "Avertissement", "disc.b": "Cette page est éducative et ne constitue pas un avis médical. Ce n'est ni une ordonnance ni une instruction. En cas de besoin médical, contactez un médecin ou le numéro d'urgence local. L'auteur décline toute responsabilité pour les décisions prises à partir de ces informations.",
+      "help.num": "05 — Chercher de l'aide", "help.t": "Quand <em>consulter.</em>", "help.lede": "Certains signes demandent un médecin vite. N'attendez pas et ne cachez pas ce que vous preniez.",
+      "help.urgT": "Consultez tout de suite",
+      "help.u1": "Douleur thoracique, essoufflement, ou cœur qui s'emballe ou bat irrégulièrement.",
+      "help.u2": "Peau ou yeux jaunes, urines foncées, ou forte douleur au ventre.",
+      "help.u3": "Un point d'injection chaud, gonflé et rouge avec de la fièvre — signe d'infection.",
+      "help.u4": "Changement brusque et sévère de l'humeur, ou pensées de se faire du mal.",
+      "help.u5": "Maux de tête avec vision floue ou vomissements après des hormones ou des peptides.",
+      "help.urgNote": "Appelez le numéro d'urgence local. Emportez le flacon ou l'emballage si possible.",
+      "help.talkT": "Parler à un médecin",
+      "help.t1": "Soyez honnête sur ce que vous prenez. L'information médicale est confidentielle dans la plupart des pays, et votre médecin ne peut aider qu'avec la vraie situation.",
+      "help.t2": "Demandez des contrôles de tension, cholestérol, foie et hormones.",
+      "help.t3": "Vous pouvez demander de l'aide pour réduire ou arrêter en sécurité — arrêter d'un coup peut aussi avoir des effets secondaires.",
+      "help.helpT": "Gratuit et confidentiel",
+      "help.helpB": "De nombreux pays ont des services gratuits et confidentiels pour les drogues et l'alcool. Renseignez-vous auprès d'un centre de santé ou d'un service de réduction des risques.",
+      "foot.note": "Référence éducative de réduction des risques · Pas un avis médical · Aucun produit en vente",
+      "foot.legal": "Ce projet ne promeut, n'encourage ni ne cautionne l'usage d'aucune substance. Il sert uniquement à l'éducation et à la réduction des risques.",
+      "foot.copy": "© 2027 Vaybolik",
+      "gate.title": "Espace membre", "gate.sub": "Connectez-vous avec votre nom d'utilisateur ou votre e-mail.", "gate.idLabel": "Nom d'utilisateur ou e-mail", "gate.idPh": "votre_nom", "gate.pwLabel": "Mot de passe", "gate.submit": "Se connecter", "gate.busy": "Connexion…", "gate.close": "Fermer",
+      "gate.note": "Les comptes sont créés uniquement sur invitation. Ceci n'est pas une page d'inscription.",
+      "gate.e.needId": "Entrez votre nom d'utilisateur ou votre e-mail.", "gate.e.needPw": "Entrez votre mot de passe.", "gate.e.creds": "Nom d'utilisateur ou mot de passe incorrect.", "gate.e.net": "Pas de connexion. Réessayez.", "gate.e.rate": "Trop de tentatives. Attendez une minute et réessayez.", "gate.e.fail": "Échec de la connexion. Réessayez.", "gate.e.page": "Impossible d'ouvrir l'Almanach. Réessayez.",
+      "gate.opening": "Ouverture de l'Almanach…", "gate.openingSub": "Vérification de votre accès privé"
+    },
+    ru: {
+      "meta.title": "Vaybolik — Образование и снижение вреда",
+      "meta.desc": "Публичная информация о вреде анаболических стероидов, SARMs и пептидов. Не медицинский совет. Ничего не продаётся.",
+      "brand": "Vaybolik", "brandTag": "Просвещение",
+      "nav.aria": "Разделы", "nav.facts": "Факты", "nav.harm": "Чем вредят", "nav.types": "Подробнее", "nav.reduce": "Снижение вреда", "nav.help": "Где помочь",
+      "lang.aria": "Язык", "signin": "Вход для участников",
+      "hero.eyebrow": "Просвещение · Снижение вреда · Ничего не продаётся",
+      "hero.t1": "Короткий путь", "hero.t2": "не <em>бесплатный</em>.",
+      "hero.lede": "Стероиды, SARMs и пептиды продают онлайн как быстрый способ изменить тело. Эта страница объясняет, что говорят исследования о вреде, который они могут причинить — простыми словами, без осуждения и без продажи чего-либо.",
+      "hero.cta1": "Читать факты", "hero.cta2": "Вход для участников",
+      "hero.s1": "Класса веществ", "hero.s2": "Систем организма под ударом", "hero.s3": "Товаров продаётся здесь",
+      "art.heart": "Сердце", "art.liver": "Печень", "art.hormones": "Гормоны", "scroll": "Вниз",
+      "mq.1": "Не медицинский совет", "mq.2": "Никаких дозировок", "mq.3": "Ничего не продаётся", "mq.4": "Доказательства, а не реклама", "mq.5": "Снижение вреда спасает жизни", "mq.6": "Без осуждения",
+      "facts.num": "01 — Факты", "facts.t": "Три названия, <em>одно обещание.</em>", "facts.lede": "Их продают одними и теми же словами: сильнее, суше, быстрее. Доказательства рассказывают более осторожную историю.",
+      "f.st.title": "Анаболические стероиды",
+      "f.st.body": "Синтетические версии тестостерона. Они наращивают мышцы, но также меняют давление, холестерин, сердце, печень и собственную гормональную систему тела.",
+      "f.sa.title": "SARMs",
+      "f.sa.body": "Селективные модуляторы андрогенных рецепторов. Продаются как «реагенты для исследований» или «не для людей». Ни один не одобрен для человека, а данных о безопасности мало.",
+      "f.pe.title": "Пептиды",
+      "f.pe.body": "Короткие цепочки аминокислот. Некоторые — настоящие лекарства, которые назначает врач; большинство продаваемых онлайн не одобрены, не регулируются и не имеют надёжных данных о безопасности для здоровых людей.",
+      "tag.heart": "Сердце", "tag.liver": "Печень", "tag.hormones": "Гормоны", "tag.mood": "Настроение", "tag.chol": "Холестерин", "tag.immune": "Иммунная реакция", "tag.sugar": "Сахар в крови", "tag.long": "Долгосрочные последствия неизвестны",
+      "harm.num": "02 — Чем вредят", "harm.t": "Какую цену платит <em>тело.</em>", "harm.lede": "Вред часто накапливается незаметно. Анализы могут быть в норме, пока сердце и печень уже перегружены. Вот что сообщают исследования.",
+      "h1.t": "Сердце и сосуды", "h1.b": "Стероиды и SARMs могут повышать давление, снижать «хороший» и повышать «плохой» холестерин. Стероиды также могут утолщать сердечную мышцу. Со временем это повышает риск инфаркта, сердечной недостаточности и инсульта.",
+      "h2.t": "Печень", "h2.b": "Многие оральные стероиды и ряд SARMs связаны с поражением печени: рост печёночных ферментов, желтуха (жёлтая кожа и глаза) и, редко, опухоли печени. Поражение может появиться без предупреждающих признаков.",
+      "h3.t": "Гормоны и фертильность", "h3.b": "Организм перестаёт вырабатывать собственный тестостерон. Это может означать уменьшение яичек, низкое число сперматозоидов, бесплодие, снижение либидо, проблемы с эрекцией, акне и рост груди. Некоторые эффекты сохраняются после отмены.",
+      "h4.t": "Психика и настроение", "h4.b": "Стероиды связаны с раздражительностью, агрессией, манией и депрессией. Отмена может принести долгую подавленность. У SARMs и пептидов тоже есть влияние на настроение — их просто меньше изучали.",
+      "h5.t": "Иглы и инфекции", "h5.b": "Флаконы из интернета могут нести бактерии или грибки. Инъекции могут вызвать абсцессы, заражение крови, ВИЧ и гепатиты B или C. Общие или повторно использованные иглы многократно увеличивают риск.",
+      "h6.t": "Неизвестные долгосрочные эффекты", "h6.b": "Пептиды гормона роста и некоторые другие пептиды повышают IGF-1 — сигнал роста. Высокий IGF-1 связывают с риском рака. Для SARMs и большинства пептидов долгосрочные эффекты неизвестны: их никогда не изучали для безопасного применения.",
+      "types.num": "03 — Подробнее", "types.t": "Разные названия, <em>одни неизвестные.</em>", "types.lede": "Закон называет их по-разному. Организм не всегда делает это различие.",
+      "types.tabsAria": "Классы веществ", "tab.st": "Анаболические стероиды", "tab.sa": "SARMs", "tab.pe": "Пептиды",
+      "p.st.lead": "Анаболические стероиды — синтетические версии мужского гормона тестостерона. Некоторые назначают врачи при конкретных состояниях, под строгим контролем доз. Вне кабинета врача их покупают на чёрном рынке, где чистота неизвестна, а этикетки часто лгут.",
+      "p.st.p1": "Главная тревога — сердце.", "p.st.p1b": "Давление, холестерин, утолщение сердечной мышцы и тромбы меняются в худшую сторону. Проблемы с сердцем случаются и у молодых, спортивных людей.",
+      "p.st.p2": "Печень страдает от оральных форм.", "p.st.p2b": "Таблетки, проходящие через печень, связаны с желтухой и поражением печени.",
+      "p.st.p3": "Собственные гормоны останавливаются.", "p.st.p3b": "Выработка тестостерона прекращается. Восстановление может занять месяцы, а фертильность пострадать.",
+      "p.st.p4": "Психика важна.", "p.st.p4b": "Перепады настроения, агрессия и депрессия часты во время курса и после него.",
+      "p.st.note": "Без контроля — значит неизвестно: во флаконе может быть меньше или больше вещества, примеси или вообще другой препарат.",
+      "p.sa.lead": "SARMs создавали, чтобы действовать на андрогенные рецепторы мышц и костей с меньшим влиянием на остальное тело. Эта надежда не стала безопасным лекарством: ни один не одобрен для человека, их продают только как «реагенты для исследований».",
+      "p.sa.p1": "Не одобрены для людей.", "p.sa.p1b": "Нет препарата аптечного качества и нет медицинского наблюдения. То, что вы покупаете, сделано для лабораторных исследований.",
+      "p.sa.p2": "Сообщается о поражении печени.", "p.sa.p2b": "Описаны случаи желтухи и поражения печени у молодых мужчин, принимавших SARMs.",
+      "p.sa.p3": "Свой тестостерон всё равно падает.", "p.sa.p3b": "Сообщается о подавлении, усталости, снижении либидо и переменах настроения — та же гормональная проблема, что со стероидами, но исследований меньше.",
+      "p.sa.p4": "Сердце не защищено.", "p.sa.p4b": "Наблюдали изменения холестерина и повышение давления. Долгосрочные последствия неизвестны.",
+      "p.sa.note": "Продукты под маркой SARMs часто поддельные, с неверной дозой или смешаны с настоящими стероидами.",
+      "p.pe.lead": "Пептиды — короткие цепочки аминокислот, строительных блоков белков. Некоторые пептиды — настоящие рецептурные лекарства. Большинство пептидов, продаваемых онлайн для мышц, восстановления или жиросжигания, не одобрены как лекарства и не имеют данных о безопасности для здоровых людей.",
+      "p.pe.p1": "Пептиды гормона роста усиливают сигналы роста.", "p.pe.p1b": "Они могут повышать IGF-1 — гормон, связанный с риском рака, — и влиять на сахар крови и инсулин.",
+      "p.pe.p2": "Побочные эффекты реальны.", "p.pe.p2b": "Отёки, боли в суставах, онемение, головные боли и изменения сахара крови описаны при пептидах, повышающих гормон роста.",
+      "p.pe.p3": "Пептиды для заживления не доказаны.", "p.pe.p3b": "У пептидов для восстановления, таких как BPC-157 или TB-500, нет надёжных испытаний на людях. Сообщалось об иммунных реакциях.",
+      "p.pe.p4": "Чистота неизвестна.", "p.pe.p4b": "Порошки и флаконы из интернета могут содержать не тот пептид, не ту концентрацию или примеси.",
+      "p.pe.note": "Если пептид продаётся, это не значит, что его проверили на безопасность для людей.",
+      "side.k": "Полезно знать", "side.note": "На этой странице намеренно нет ни дозировок, ни мест покупки.",
+      "reduce.num": "04 — Снижение вреда", "reduce.t": "Факты спасают жизни. <em>Стыд — нет.</em>", "reduce.lede": "Снижение вреда — простая идея: идти навстречу людям, давать честную информацию и помогать уменьшить ущерб — не делая вид, что употребление безопасно, и не читая мораль.",
+      "r1.t": "Честная информация", "r1.b": "Люди выбирают лучше, когда знают настоящие риски. Поэтому здесь прямо говорят о вреде, не дают дозировок и не указывают, где купить.",
+      "r2.t": "Без продажи и пропаганды", "r2.b": "Здесь ничего не продаётся. Проект не продвигает и не поощряет употребление каких-либо веществ. Он осуждает незаконное употребление и служит только просвещению.",
+      "r3.t": "Спросите врача, а не форум", "r3.b": "Давление, холестерин, печёночные пробы и гормоны должен проверять врач. Скажите ему, что вы принимаете. Ему нужна правда, чтобы лечить.",
+      "r4.t": "Поддержка, а не наказание", "r4.b": "Если человек употребляет, крик не поможет. Помогут разговор, снижение риска и направление в медицинские службы.",
+      "disc.t": "Дисклеймер", "disc.b": "Эта страница носит образовательный характер и не является медицинским советом. Это не рецепт и не инструкция. Если нужна медицинская помощь, обратитесь к врачу или по местному номеру экстренной службы. Автор не несёт ответственности за решения, принятые на основе этой информации.",
+      "help.num": "05 — Где помочь", "help.t": "Когда <em>нужен врач.</em>", "help.lede": "Некоторые признаки требуют врача срочно. Не ждите и не скрывайте, что принимали.",
+      "help.urgT": "Срочно обратитесь за помощью",
+      "help.u1": "Боль в груди, нехватка дыхания, очень быстрый или неровный пульс.",
+      "help.u2": "Жёлтая кожа или глаза, тёмная моча, сильная боль в животе.",
+      "help.u3": "Горячее, отёкшее, красное место инъекции с температурой — признак инфекции.",
+      "help.u4": "Внезапная тяжёлая перемена настроения или мысли о самоповреждении.",
+      "help.u5": "Головная боль с размытым зрением или рвотой после гормонов или пептидов.",
+      "help.urgNote": "Позвоните по местному номеру экстренной службы. Возьмите с собой флакон или упаковку, если можете.",
+      "help.talkT": "Разговор с врачом",
+      "help.t1": "Будьте честны, что вы принимаете. Медицинская информация конфиденциальна в большинстве стран, а врач может помочь только зная реальную картину.",
+      "help.t2": "Попросите проверить давление, холестерин, печень и гормоны.",
+      "help.t3": "Можно попросить помощи, чтобы снизить дозу или бросить безопасно — резкая отмена тоже может иметь побочные эффекты.",
+      "help.helpT": "Бесплатно и конфиденциально",
+      "help.helpB": "Во многих странах есть бесплатные конфиденциальные службы помощи при употреблении наркотиков и алкоголя. Спросите в медцентре или в местной службе снижения вреда.",
+      "foot.note": "Образовательный справочник по снижению вреда · Не медицинский совет · Ничего не продаётся",
+      "foot.legal": "Этот проект не продвигает, не поощряет и не оправдывает употребление каких-либо веществ. Он служит только просвещению и снижению вреда.",
+      "foot.copy": "© 2027 Vaybolik",
+      "gate.title": "Вход для участников", "gate.sub": "Войдите по имени пользователя или e-mail.", "gate.idLabel": "Имя пользователя или e-mail", "gate.idPh": "ваш_логин", "gate.pwLabel": "Пароль", "gate.submit": "Войти", "gate.busy": "Вход…", "gate.close": "Закрыть",
+      "gate.note": "Аккаунты создаются только по приглашению. Это не страница регистрации.",
+      "gate.e.needId": "Введите имя пользователя или e-mail.", "gate.e.needPw": "Введите пароль.", "gate.e.creds": "Неверное имя пользователя или пароль.", "gate.e.net": "Нет соединения. Попробуйте ещё раз.", "gate.e.rate": "Слишком много попыток. Подождите минуту и попробуйте снова.", "gate.e.fail": "Не удалось войти. Попробуйте ещё раз.", "gate.e.page": "Не удалось открыть Альманах. Попробуйте ещё раз.",
+      "gate.opening": "Открываем Альманах…", "gate.openingSub": "Проверяем ваш приватный доступ"
+    }
+  };
+
+  var LANG = "en";
+  try {
+    var sl = localStorage.getItem("aa-lang");
+    if (sl === "fr" || sl === "ru" || sl === "en") LANG = sl;
+  } catch (e) { /* storage blocked */ }
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* ignore */ }
+
+  function t(key) {
+    return (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || "";
+  }
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.title = t("meta.title");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("meta.desc"));
+    document.querySelectorAll("[data-i]").forEach(function (el) {
+      var k = el.getAttribute("data-i");
+      if (k && (I18N[LANG][k] || I18N.en[k])) el.innerHTML = t(k);
+    });
+    document.querySelectorAll("[data-ip]").forEach(function (el) {
+      var k = el.getAttribute("data-ip");
+      if (k && (I18N[LANG][k] || I18N.en[k])) el.setAttribute("placeholder", t(k));
+    });
+    document.querySelectorAll("[data-ia]").forEach(function (el) {
+      var k = el.getAttribute("data-ia");
+      if (k && (I18N[LANG][k] || I18N.en[k])) el.setAttribute("aria-label", t(k));
+    });
+    document.querySelectorAll("[data-iaria]").forEach(function (el) {
+      var k = el.getAttribute("data-iaria");
+      if (k && (I18N[LANG][k] || I18N.en[k])) el.setAttribute("aria-label", t(k));
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-lang");
+      if (l !== "en" && l !== "fr" && l !== "ru") return;
+      LANG = l;
+      try { localStorage.setItem("aa-lang", l); } catch (e) { /* ignore */ }
+      applyLang();
+    });
+  });
+  applyLang();
+
+  /* ---------- header, progress ---------- */
+  var head = document.getElementById("head");
+  var prog = document.getElementById("prog");
+  function onScroll() {
+    if (head) head.classList.toggle("is-stuck", window.scrollY > 12);
+    if (prog) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var rv = document.querySelectorAll("[data-rv]");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px" });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- counters ---------- */
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduce || target === 0) { el.textContent = String(target); return; }
+    el.textContent = "0";
+    var seen = false;
+    var start = function () {
+      if (seen) return; seen = true;
+      var t0 = performance.now();
+      var step = function (now) {
+        var p = Math.min(1, (now - t0) / 900);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if ("IntersectionObserver" in window) {
+      var o = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { start(); o.disconnect(); } });
+      }, { threshold: .5 });
+      o.observe(el);
+    } else start();
+  });
+
+  /* ---------- card spotlight ---------- */
+  document.querySelectorAll(".card").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll("[data-tab]");
+  var panels = document.querySelectorAll("[data-panel]");
+  function pickTab(name) {
+    tabs.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
+    panels.forEach(function (p) { p.classList.toggle("is-on", p.getAttribute("data-panel") === name); });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () { pickTab(b.getAttribute("data-tab")); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var arr = Array.prototype.slice.call(tabs);
+      var i = arr.indexOf(b) + (e.key === "ArrowRight" ? 1 : -1);
+      var next = arr[(i + arr.length) % arr.length];
+      if (next) { next.focus(); pickTab(next.getAttribute("data-tab")); }
+    });
+  });
+
+  /* ---------- ambient canvas ---------- */
+  (function canvas() {
+    var c = document.getElementById("bg");
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext("2d");
+    var W = 0, H = 0, dots = [], raf = 0;
+    function size() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      c.style.width = W + "px"; c.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(18, Math.min(52, Math.round((W * H) / 26000)));
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        dots.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+          r: Math.random() * 1.8 + .5, a: Math.random() * .5 + .18,
+          c: Math.random() < .22 ? "91,227,232" : "201,247,90"
+        });
+      }
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < -20) d.x = W + 20; if (d.x > W + 20) d.x = -20;
+        if (d.y < -20) d.y = H + 20; if (d.y > H + 20) d.y = -20;
+      }
+      for (var a = 0; a < dots.length; a++) {
+        for (var b = a + 1; b < dots.length; b++) {
+          var dx = dots[a].x - dots[b].x, dy = dots[a].y - dots[b].y;
+          var dist = dx * dx + dy * dy;
+          if (dist < 15000) {
+            var al = (1 - dist / 15000) * .16;
+            ctx.strokeStyle = "rgba(201,247,90," + al.toFixed(3) + ")";
+            ctx.lineWidth = .7;
+            ctx.beginPath(); ctx.moveTo(dots[a].x, dots[a].y); ctx.lineTo(dots[b].x, dots[b].y); ctx.stroke();
+          }
+        }
+      }
+      for (var k = 0; k < dots.length; k++) {
+        var p = dots[k];
+        ctx.fillStyle = "rgba(" + p.c + "," + p.a.toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    size();
+    if (reduce) { ctx.clearRect(0, 0, W, H); } else { raf = requestAnimationFrame(frame); }
+    window.addEventListener("resize", function () { size(); if (reduce) ctx.clearRect(0, 0, W, H); });
+  })();
+
+  /* ---------- private access: same school as the Almanac ---------- */
+  var SB_URL = "https://uwghxfihxznhvhizujjn.supabase.co";
+  var SB_KEY = "sb_publishable_FD1iPhHle7rsL3cacvCA4A_wKDxUdFs";
+  var AC_KEY = "aa-session";
+
+  function readSession() {
+    try {
+      var s = JSON.parse(localStorage.getItem(AC_KEY) || "null");
+      return s && typeof s.at === "string" ? s : null;
+    } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    try { if (s) localStorage.setItem(AC_KEY, JSON.stringify(s)); else localStorage.removeItem(AC_KEY); } catch (e) { /* storage blocked */ }
+  }
+  async function sbJson(url, opts) {
+    var r;
+    try { r = await fetch(url, opts); }
+    catch (err) { var ne = new Error("network"); ne.net = true; throw ne; }
+    var data = null;
+    try { data = await r.json(); } catch (e) { data = null; }
+    if (!r.ok) {
+      var er = new Error((data && (data.msg || data.message || data.error_description)) || ("HTTP " + r.status));
+      er.status = r.status;
+      er.code = data && (data.error_code || data.code);
+      throw er;
+    }
+    return data;
+  }
+  function sbAuth(path, body, token) {
+    return sbJson(SB_URL + "/auth/v1/" + path, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + (token || SB_KEY), "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  }
+  function sbRpc(name, args, token) {
+    return sbJson(SB_URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + (token || SB_KEY), "Content-Type": "application/json" },
+      body: JSON.stringify(args || {})
+    });
+  }
+  function keepSession(d) {
+    if (!d || !d.access_token) return null;
+    var s = {
+      at: d.access_token,
+      rt: d.refresh_token || "",
+      exp: d.expires_at ? d.expires_at * 1000 : Date.now() + (d.expires_in || 3600) * 1000
+    };
+    saveSession(s);
+    return s;
+  }
+  async function freshToken() {
+    var s = readSession();
+    if (!s) return null;
+    if (!s.exp || s.exp - Date.now() < 90000) {
+      if (!s.rt) { saveSession(null); return null; }
+      try {
+        var d = await sbAuth("token?grant_type=refresh_token", { refresh_token: s.rt });
+        s = keepSession(d);
+      } catch (e) { saveSession(null); return null; }
+    }
+    return s ? s.at : null;
+  }
+
+  var veil = document.getElementById("veil");
+  function showVeil(on) {
+    if (!veil) return;
+    veil.classList.toggle("is-on", !!on);
+    veil.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+  function enterAlmanac(html) {
+    showVeil(true);
+    setTimeout(function () {
+      try {
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (e) {
+        window.location.reload();
+      }
+    }, 380);
+  }
+  async function loadAlmanac() {
+    var tok = await freshToken();
+    if (!tok) return null;
+    var html = await sbRpc("almanac_page", { p_key: "v2" }, tok);
+    if (typeof html !== "string" || html.length < 1000) throw new Error("page");
+    return html;
+  }
+
+  /* ---------- gate modal ---------- */
+  var gate = document.getElementById("gate");
+  var form = document.getElementById("gate-form");
+  var gid = document.getElementById("g-id");
+  var gpw = document.getElementById("g-pw");
+  var gmsg = document.getElementById("gate-msg");
+  var gsub = document.getElementById("gate-submit");
+  var gbusy = false;
+
+  function msg(key, isErr) {
+    if (!gmsg) return;
+    gmsg.hidden = false;
+    gmsg.textContent = t(key);
+    gmsg.classList.toggle("is-err", !!isErr);
+    gmsg.classList.toggle("is-ok", !isErr);
+  }
+  function clearMsg() { if (gmsg) { gmsg.hidden = true; gmsg.textContent = ""; } }
+  function busy(on) {
+    gbusy = on;
+    if (gsub) {
+      gsub.disabled = on;
+      var sp = gsub.querySelector("span");
+      if (sp) sp.textContent = t(on ? "gate.busy" : "gate.submit");
+    }
+  }
+  function openGate() {
+    if (!gate) return;
+    clearMsg();
+    gate.classList.add("is-on");
+    gate.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-locked");
+    setTimeout(function () { if (gid) gid.focus({ preventScroll: true }); }, 80);
+  }
+  function closeGate() {
+    if (!gate) return;
+    gate.classList.remove("is-on");
+    gate.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-locked");
+    busy(false);
+  }
+  document.querySelectorAll("[data-open-gate]").forEach(function (b) {
+    b.addEventListener("click", openGate);
+  });
+  var gx = document.getElementById("gate-x");
+  if (gx) gx.addEventListener("click", closeGate);
+  if (gate) gate.addEventListener("click", function (e) { if (e.target === gate) closeGate(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && gate && gate.classList.contains("is-on")) closeGate();
+  });
+
+  if (form) form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (gbusy) return;
+    var id = ((gid && gid.value) || "").trim().toLowerCase();
+    var pw = (gpw && gpw.value) || "";
+    if (!id) { msg("gate.e.needId", true); if (gid) gid.focus(); return; }
+    if (!pw) { msg("gate.e.needPw", true); if (gpw) gpw.focus(); return; }
+    busy(true);
+    clearMsg();
+    var email = id.indexOf("@") > -1 ? id : id + "@almanac.invalid";
+    try {
+      var d = await sbAuth("token?grant_type=password", { email: email, password: pw });
+      keepSession(d);
+      var html = await loadAlmanac();
+      if (!html) { throw new Error("auth"); }
+      closeGate();
+      enterAlmanac(html);
+    } catch (err) {
+      busy(false);
+      if (err && err.net) msg("gate.e.net", true);
+      else if (err && err.status === 429) msg("gate.e.rate", true);
+      else if (err && (err.status === 400 || err.status === 401 || err.status === 422)) msg("gate.e.creds", true);
+      else if (err && err.message === "page") { saveSession(null); msg("gate.e.page", true); }
+      else msg("gate.e.fail", true);
+    }
+  });
+
+  /* already signed in? open the Almanac straight away */
+  (async function boot() {
+    if (!readSession()) return;
+    showVeil(true);
+    try {
+      var html = await loadAlmanac();
+      if (html) { enterAlmanac(html); return; }
+    } catch (e) { /* expired or blocked: show the public page */ }
+    showVeil(false);
+  })();
+})();
+</script>
+</body>
+</html>
