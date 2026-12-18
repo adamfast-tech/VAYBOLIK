@@ -246,17 +246,21 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
 /* ---------- gate / modal ---------- */
 .gate { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(4,5,7,.76); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 .gate.is-on { opacity: 1; pointer-events: auto; }
-.gate-box { width: 100%; max-width: 420px; background: linear-gradient(170deg, #11151c, #0a0c10); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 24px 22px; position: relative; box-shadow: 0 40px 100px -30px #000; transform: translateY(14px) scale(.98); transition: transform .45s var(--spring); }
+.gate-box { width: 100%; max-width: 432px; max-height: calc(100vh - 32px); overflow-y: auto; background: linear-gradient(170deg, #11151c, #0a0c10); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 24px 22px; position: relative; box-shadow: 0 40px 100px -30px #000; transform: translateY(14px) scale(.98); transition: transform .45s var(--spring); }
+.gate [hidden] { display: none !important; }
 .gate.is-on .gate-box { transform: none; }
 .gate-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); cursor: pointer; display: grid; place-items: center; color: var(--dim); transition: background .3s, color .3s; }
 .gate-x:hover { background: rgba(255,255,255,.09); color: var(--bone); }
 .gate-x svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
 .gate-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(150deg, var(--acid), var(--acid-2)); color: #0A0C10; font-family: var(--mono); font-weight: 700; margin-bottom: 16px; }
 .gate h2 { font-family: var(--serif); font-weight: 400; font-size: 29px; letter-spacing: -.02em; margin: 0 0 6px; }
-.gate-sub { color: var(--dim); font-size: 13.5px; margin: 0 0 20px; }
-.gf { margin-bottom: 13px; }
+.gate-sub { color: var(--dim); font-size: 13.5px; margin: 0 0 16px; }
+.gf { margin-bottom: 11px; }
+.gf-row { display: flex; gap: 10px; }
+.gf-row .gf { flex: 1; min-width: 0; }
+@media (max-width: 380px) { .gf-row { flex-direction: column; gap: 0; } }
 .gf label { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--dim-2); margin-bottom: 6px; }
-.gf input { width: 100%; border: 1px solid var(--line-2); background: rgba(255,255,255,.035); color: var(--bone); border-radius: 11px; padding: 12px 13px; font: inherit; font-size: 15px; outline: none; transition: border-color .3s, background .3s; }
+.gf input { width: 100%; border: 1px solid var(--line-2); background: rgba(255,255,255,.035); color: var(--bone); border-radius: 11px; padding: 11px 12px; font: inherit; font-size: 15px; outline: none; transition: border-color .3s, background .3s; }
 .gf input:focus { border-color: rgba(201,247,90,.55); background: rgba(255,255,255,.055); }
 .gmsg { font-size: 13px; margin: 10px 0 0; padding: 9px 11px; border-radius: 9px; }
 .gmsg.is-err { color: #FFD0D2; background: rgba(255,93,98,.11); border: 1px solid rgba(255,93,98,.35); }
@@ -264,6 +268,22 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
 .gsubmit { width: 100%; margin-top: 15px; justify-content: center; border: 0; }
 .gsubmit[disabled] { opacity: .6; cursor: wait; }
 .gnote { color: var(--dim-2); font-size: 11.8px; line-height: 1.55; margin: 14px 0 0; }
+.ghint { color: var(--dim-2); font-size: 11.2px; line-height: 1.45; margin: 6px 0 0; }
+.gtabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 12px; margin: 0 0 16px; }
+.gtab { flex: 1; border: 0; background: transparent; color: var(--dim); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 8px; border-radius: 9px; cursor: pointer; transition: background .3s, color .3s, box-shadow .3s; }
+.gtab:hover:not(.is-on) { color: var(--bone); }
+.gtab.is-on { background: rgba(201,247,90,.12); color: var(--acid); box-shadow: inset 0 0 0 1px rgba(201,247,90,.25); }
+.gsent { text-align: center; padding: 4px 0 2px; }
+.gsent-ico { width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: rgba(201,247,90,.1); border: 1px solid rgba(201,247,90,.35); color: var(--acid); }
+.gsent-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gsent h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; letter-spacing: -.015em; margin: 14px 0 8px; }
+.gsent p { color: var(--dim); font-size: 13.5px; line-height: 1.6; margin: 0 0 8px; }
+.gsent p b { color: var(--bone); word-break: break-all; }
+.gsent-row { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.gsent-row .btn { width: 100%; justify-content: center; }
+.gsent-row .btn[disabled] { opacity: .6; cursor: wait; }
+.glink { border: 0; background: none; color: var(--acid); font: inherit; font-size: 12.5px; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+.glink:hover { color: var(--bone); }
 
 /* ---------- veil ---------- */
 .veil { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #060708; opacity: 0; pointer-events: none; transition: opacity .35s ease; text-align: center; padding: 24px; }
@@ -582,7 +602,11 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
     </button>
     <div class="gate-mark" aria-hidden="true">V</div>
     <h2 id="gate-title" data-i="gate.title">Member access</h2>
-    <p class="gate-sub" data-i="gate.sub">Sign in with your username or email.</p>
+    <p class="gate-sub" data-i="gate.sub">Sign in, or create a free account for the member research area.</p>
+    <div class="gtabs" role="tablist" data-iaria="gate.tabsAria" aria-label="Member access options">
+      <button class="gtab is-on" type="button" id="gtab-signin" role="tab" aria-selected="true" data-gtab="signin" data-i="gate.tabSignIn">Sign in</button>
+      <button class="gtab" type="button" id="gtab-signup" role="tab" aria-selected="false" data-gtab="signup" data-i="gate.tabSignUp">Create account</button>
+    </div>
     <form id="gate-form" novalidate autocomplete="on">
       <div class="gf">
         <label for="g-id" data-i="gate.idLabel">Username or email</label>
@@ -595,7 +619,30 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       <p class="gmsg" id="gate-msg" role="status" aria-live="polite" hidden></p>
       <button class="btn btn-primary gsubmit" type="submit" id="gate-submit"><span data-i="gate.submit">Sign in</span></button>
     </form>
-    <p class="gnote" data-i="gate.note">Accounts are created by invitation only. This is not a sign-up page.</p>
+    <form id="signup-form" novalidate autocomplete="on" hidden>
+      <div class="gf">
+        <label for="g-su" data-i="gate.userLabel">Username</label>
+        <input id="g-su" name="g-su" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" data-ip="gate.userPh" placeholder="your_username">
+        <p class="ghint" data-i="gate.userHint">3–20 characters: letters, numbers, underscores.</p>
+      </div>
+      <div class="gf">
+        <label for="g-em" data-i="gate.emailLabel">Email</label>
+        <input id="g-em" name="g-em" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" data-ip="gate.emailPh" placeholder="you@example.com">
+      </div>
+      <div class="gf-row">
+        <div class="gf">
+          <label for="g-spw" data-i="gate.pwNewLabel">Password (8+ characters)</label>
+          <input id="g-spw" name="g-spw" type="password" autocomplete="new-password">
+        </div>
+        <div class="gf">
+          <label for="g-spw2" data-i="gate.pw2Label">Repeat password</label>
+          <input id="g-spw2" name="g-spw2" type="password" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="gmsg" id="signup-msg" role="status" aria-live="polite" hidden></p>
+      <button class="btn btn-primary gsubmit" type="submit" id="signup-submit"><span data-i="gate.signupSubmit">Create account</span></button>
+    </form>
+    <p class="gnote" data-i="gate.note">Public accounts open the member research area. Invited members using an access code open the full Almanac.</p>
   </div>
 </div>
 
@@ -685,10 +732,14 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "foot.note": "Educational harm-reduction reference · Not medical advice · No products for sale",
       "foot.legal": "This project does not promote, encourage or condone the use of any substance. It is for education and harm reduction only.",
       "foot.copy": "© 2027 Vaybolik",
-      "gate.title": "Member access", "gate.sub": "Sign in with your username or email.", "gate.idLabel": "Username or email", "gate.idPh": "your_username", "gate.pwLabel": "Password", "gate.submit": "Sign in", "gate.busy": "Signing in…", "gate.close": "Close",
-      "gate.note": "Accounts are created by invitation only. This is not a sign-up page.",
-      "gate.e.needId": "Enter your username or email.", "gate.e.needPw": "Enter your password.", "gate.e.creds": "Wrong username or password.", "gate.e.net": "No connection. Try again.", "gate.e.rate": "Too many attempts. Wait a minute and try again.", "gate.e.fail": "Sign-in failed. Try again.", "gate.e.page": "Could not open the Almanac. Try again.",
-      "gate.opening": "Opening the Almanac…", "gate.openingSub": "Checking your private access"
+      "gate.title": "Member access", "gate.sub": "Sign in, or create a free account for the member research area.", "gate.idLabel": "Username or email", "gate.idPh": "your_username", "gate.pwLabel": "Password", "gate.submit": "Sign in", "gate.busy": "Signing in…", "gate.close": "Close",
+      "gate.tabsAria": "Member access options", "gate.tabSignIn": "Sign in", "gate.tabSignUp": "Create account",
+      "gate.userLabel": "Username", "gate.userPh": "your_username", "gate.userHint": "3–20 characters: letters, numbers, underscores.", "gate.emailLabel": "Email", "gate.emailPh": "you@example.com", "gate.pwNewLabel": "Password (8+ characters)", "gate.pw2Label": "Repeat password", "gate.signupSubmit": "Create account", "gate.signingUp": "Creating account…",
+      "gate.note": "Public accounts open the member research area. Invited members using an access code open the full Almanac.",
+      "gate.sentTitle": "Account created", "gate.sentBody": "A welcome email is on its way to", "gate.sentHint": "You can sign in now with your email and password.", "gate.resend": "Resend welcome email", "gate.resending": "Sending…", "gate.sentResent": "A new welcome email is on its way.", "gate.backSignIn": "Back to sign in",
+      "gate.e.needId": "Enter your username or email.", "gate.e.needPw": "Enter your password.", "gate.e.creds": "Wrong sign-in details.", "gate.e.notConfirmed": "Confirm your email first. Check your inbox for the link.", "gate.e.net": "No connection. Try again.", "gate.e.rate": "Too many attempts. Wait a moment and try again.", "gate.e.fail": "Sign-in failed. Try again.", "gate.e.page": "Could not open the Almanac. Try again.", "gate.e.link": "This confirmation link is invalid or has expired. Sign in, or create the account again.",
+      "gate.e.userFormat": "Use 3–20 characters: letters, numbers or underscores.", "gate.e.userTaken": "That username is already taken.", "gate.e.emailBad": "Enter a valid email address.", "gate.e.emailReserved": "Use a real email address. This domain is reserved.", "gate.e.passShort": "Password must be at least 8 characters.", "gate.e.passDiff": "The passwords do not match.", "gate.e.signupFail": "Could not create the account. Try again.", "gate.e.emailUsed": "This email already has an account. Sign in instead.", "gate.e.resendFail": "Could not resend the email. Wait a moment and try again.",
+      "gate.opening": "Opening the Almanac…", "gate.openingSub": "Checking your access"
     },
     fr: {
       "meta.title": "Vaybolik — Éducation et réduction des risques",
@@ -762,10 +813,14 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "foot.note": "Référence éducative de réduction des risques · Pas un avis médical · Aucun produit en vente",
       "foot.legal": "Ce projet ne promeut, n'encourage ni ne cautionne l'usage d'aucune substance. Il sert uniquement à l'éducation et à la réduction des risques.",
       "foot.copy": "© 2027 Vaybolik",
-      "gate.title": "Espace membre", "gate.sub": "Connectez-vous avec votre nom d'utilisateur ou votre e-mail.", "gate.idLabel": "Nom d'utilisateur ou e-mail", "gate.idPh": "votre_nom", "gate.pwLabel": "Mot de passe", "gate.submit": "Se connecter", "gate.busy": "Connexion…", "gate.close": "Fermer",
-      "gate.note": "Les comptes sont créés uniquement sur invitation. Ceci n'est pas une page d'inscription.",
-      "gate.e.needId": "Entrez votre nom d'utilisateur ou votre e-mail.", "gate.e.needPw": "Entrez votre mot de passe.", "gate.e.creds": "Nom d'utilisateur ou mot de passe incorrect.", "gate.e.net": "Pas de connexion. Réessayez.", "gate.e.rate": "Trop de tentatives. Attendez une minute et réessayez.", "gate.e.fail": "Échec de la connexion. Réessayez.", "gate.e.page": "Impossible d'ouvrir l'Almanach. Réessayez.",
-      "gate.opening": "Ouverture de l'Almanach…", "gate.openingSub": "Vérification de votre accès privé"
+      "gate.title": "Espace membre", "gate.sub": "Connectez-vous, ou créez un compte gratuit pour l'espace de recherche membre.", "gate.idLabel": "Nom d'utilisateur ou e-mail", "gate.idPh": "votre_nom", "gate.pwLabel": "Mot de passe", "gate.submit": "Se connecter", "gate.busy": "Connexion…", "gate.close": "Fermer",
+      "gate.tabsAria": "Options d'accès membre", "gate.tabSignIn": "Se connecter", "gate.tabSignUp": "Créer un compte",
+      "gate.userLabel": "Nom d'utilisateur", "gate.userPh": "votre_nom", "gate.userHint": "3 à 20 caractères : lettres, chiffres, tirets bas.", "gate.emailLabel": "E-mail", "gate.emailPh": "vous@exemple.com", "gate.pwNewLabel": "Mot de passe (8 caractères min.)", "gate.pw2Label": "Répétez le mot de passe", "gate.signupSubmit": "Créer le compte", "gate.signingUp": "Création…",
+      "gate.note": "Les comptes publics ouvrent l'espace de recherche membre. Les membres invités avec un code d'accès ouvrent l'Almanach complet.",
+      "gate.sentTitle": "Compte créé", "gate.sentBody": "Un e-mail de bienvenue est en route vers", "gate.sentHint": "Vous pouvez maintenant vous connecter avec votre e-mail et votre mot de passe.", "gate.resend": "Renvoyer l'e-mail de bienvenue", "gate.resending": "Envoi…", "gate.sentResent": "Un nouvel e-mail de bienvenue est en route.", "gate.backSignIn": "Retour à la connexion",
+      "gate.e.needId": "Entrez votre nom d'utilisateur ou votre e-mail.", "gate.e.needPw": "Entrez votre mot de passe.", "gate.e.creds": "Identifiants incorrects.", "gate.e.notConfirmed": "Confirmez d'abord votre e-mail. Consultez votre boîte de réception.", "gate.e.net": "Pas de connexion. Réessayez.", "gate.e.rate": "Trop de tentatives. Patientez un instant et réessayez.", "gate.e.fail": "Échec de la connexion. Réessayez.", "gate.e.page": "Impossible d'ouvrir l'Almanach. Réessayez.", "gate.e.link": "Ce lien de confirmation est invalide ou expiré. Connectez-vous, ou recréez le compte.",
+      "gate.e.userFormat": "Utilisez 3 à 20 caractères : lettres, chiffres ou tirets bas.", "gate.e.userTaken": "Ce nom d'utilisateur est déjà pris.", "gate.e.emailBad": "Entrez une adresse e-mail valide.", "gate.e.emailReserved": "Utilisez une vraie adresse e-mail. Ce domaine est réservé.", "gate.e.passShort": "Le mot de passe doit contenir au moins 8 caractères.", "gate.e.passDiff": "Les mots de passe ne correspondent pas.", "gate.e.signupFail": "Impossible de créer le compte. Réessayez.", "gate.e.emailUsed": "Un compte existe déjà avec cet e-mail. Connectez-vous plutôt.", "gate.e.resendFail": "Impossible de renvoyer l'e-mail. Patientez un instant et réessayez.",
+      "gate.opening": "Ouverture de l'Almanach…", "gate.openingSub": "Vérification de votre accès"
     },
     ru: {
       "meta.title": "Vaybolik — Образование и снижение вреда",
@@ -839,10 +894,14 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "foot.note": "Образовательный справочник по снижению вреда · Не медицинский совет · Ничего не продаётся",
       "foot.legal": "Этот проект не продвигает, не поощряет и не оправдывает употребление каких-либо веществ. Он служит только просвещению и снижению вреда.",
       "foot.copy": "© 2027 Vaybolik",
-      "gate.title": "Вход для участников", "gate.sub": "Войдите по имени пользователя или e-mail.", "gate.idLabel": "Имя пользователя или e-mail", "gate.idPh": "ваш_логин", "gate.pwLabel": "Пароль", "gate.submit": "Войти", "gate.busy": "Вход…", "gate.close": "Закрыть",
-      "gate.note": "Аккаунты создаются только по приглашению. Это не страница регистрации.",
-      "gate.e.needId": "Введите имя пользователя или e-mail.", "gate.e.needPw": "Введите пароль.", "gate.e.creds": "Неверное имя пользователя или пароль.", "gate.e.net": "Нет соединения. Попробуйте ещё раз.", "gate.e.rate": "Слишком много попыток. Подождите минуту и попробуйте снова.", "gate.e.fail": "Не удалось войти. Попробуйте ещё раз.", "gate.e.page": "Не удалось открыть Альманах. Попробуйте ещё раз.",
-      "gate.opening": "Открываем Альманах…", "gate.openingSub": "Проверяем ваш приватный доступ"
+      "gate.title": "Вход для участников", "gate.sub": "Войдите или создайте бесплатный аккаунт для публичного раздела исследований.", "gate.idLabel": "Имя пользователя или e-mail", "gate.idPh": "ваш_логин", "gate.pwLabel": "Пароль", "gate.submit": "Войти", "gate.busy": "Вход…", "gate.close": "Закрыть",
+      "gate.tabsAria": "Способы входа", "gate.tabSignIn": "Войти", "gate.tabSignUp": "Создать аккаунт",
+      "gate.userLabel": "Имя пользователя", "gate.userPh": "ваш_логин", "gate.userHint": "3–20 символов: буквы, цифры, подчёркивания.", "gate.emailLabel": "E-mail", "gate.emailPh": "you@example.com", "gate.pwNewLabel": "Пароль (минимум 8 символов)", "gate.pw2Label": "Повторите пароль", "gate.signupSubmit": "Создать аккаунт", "gate.signingUp": "Создаём аккаунт…",
+      "gate.note": "Публичные аккаунты открывают раздел исследований. Приглашённые участники с кодом доступа открывают полный Альманах.",
+      "gate.sentTitle": "Аккаунт создан", "gate.sentBody": "Приветственное письмо отправлено на", "gate.sentHint": "Теперь вы можете войти со своим e-mail и паролем.", "gate.resend": "Отправить письмо ещё раз", "gate.resending": "Отправка…", "gate.sentResent": "Новое приветственное письмо уже в пути.", "gate.backSignIn": "Вернуться ко входу",
+      "gate.e.needId": "Введите имя пользователя или e-mail.", "gate.e.needPw": "Введите пароль.", "gate.e.creds": "Неверные данные для входа.", "gate.e.notConfirmed": "Сначала подтвердите e-mail. Проверьте почту.", "gate.e.net": "Нет соединения. Попробуйте ещё раз.", "gate.e.rate": "Слишком много попыток. Подождите немного и попробуйте снова.", "gate.e.fail": "Не удалось войти. Попробуйте ещё раз.", "gate.e.page": "Не удалось открыть Альманах. Попробуйте ещё раз.", "gate.e.link": "Ссылка подтверждения недействительна или устарела. Войдите или создайте аккаунт заново.",
+      "gate.e.userFormat": "Используйте 3–20 символов: буквы, цифры или подчёркивания.", "gate.e.userTaken": "Это имя пользователя уже занято.", "gate.e.emailBad": "Введите корректный e-mail.", "gate.e.emailReserved": "Укажите настоящий e-mail. Этот домен зарезервирован.", "gate.e.passShort": "Пароль должен быть не короче 8 символов.", "gate.e.passDiff": "Пароли не совпадают.", "gate.e.signupFail": "Не удалось создать аккаунт. Попробуйте ещё раз.", "gate.e.emailUsed": "Этот e-mail уже зарегистрирован. Войдите вместо этого.", "gate.e.resendFail": "Не удалось отправить письмо повторно. Подождите немного и попробуйте снова.",
+      "gate.opening": "Открываем Альманах…", "gate.openingSub": "Проверяем ваш доступ"
     }
   };
 
@@ -1123,16 +1182,28 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
   var gpw = document.getElementById("g-pw");
   var gmsg = document.getElementById("gate-msg");
   var gsub = document.getElementById("gate-submit");
-  var gbusy = false;
+  var sform = document.getElementById("signup-form");
+  var ssu = document.getElementById("g-su");
+  var sem = document.getElementById("g-em");
+  var sspw = document.getElementById("g-spw");
+  var sspw2 = document.getElementById("g-spw2");
+  var smsgEl = document.getElementById("signup-msg");
+  var ssub = document.getElementById("signup-submit");
+  var gtabBtns = document.querySelectorAll("[data-gtab]");
+  var gbusy = false, sgbusy = false;
+  var activeTab = "signin";
 
-  function msg(key, isErr) {
-    if (!gmsg) return;
-    gmsg.hidden = false;
-    gmsg.textContent = t(key);
-    gmsg.classList.toggle("is-err", !!isErr);
-    gmsg.classList.toggle("is-ok", !isErr);
+  function setMsg(el, key, isErr) {
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = t(key);
+    el.classList.toggle("is-err", !!isErr);
+    el.classList.toggle("is-ok", !isErr);
   }
+  function msg(key, isErr) { setMsg(gmsg, key, isErr); }
   function clearMsg() { if (gmsg) { gmsg.hidden = true; gmsg.textContent = ""; } }
+  function smsg(key, isErr) { setMsg(smsgEl, key, isErr); }
+  function clearsMsg() { if (smsgEl) { smsgEl.hidden = true; smsgEl.textContent = ""; } }
   function busy(on) {
     gbusy = on;
     if (gsub) {
@@ -1141,21 +1212,55 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       if (sp) sp.textContent = t(on ? "gate.busy" : "gate.submit");
     }
   }
-  function openGate() {
+  function sbusy(on) {
+    sgbusy = on;
+    if (ssub) {
+      ssub.disabled = on;
+      var sp = ssub.querySelector("span");
+      if (sp) sp.textContent = t(on ? "gate.signingUp" : "gate.signupSubmit");
+    }
+  }
+  function setTab(name) {
+    if (name !== "signup" && name !== "signin") name = "signin";
+    activeTab = name;
+    gtabBtns.forEach(function (b) {
+      var on = b.getAttribute("data-gtab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (form) form.hidden = name !== "signin";
+    if (sform) sform.hidden = name !== "signup";
+    clearMsg(); clearsMsg();
+    busy(false); sbusy(false);
+  }
+  function focusTabField() {
+    setTimeout(function () {
+      var el = document.getElementById(activeTab === "signup" ? "g-su" : "g-id");
+      if (el) el.focus({ preventScroll: true });
+    }, 90);
+  }
+  function openGate(tab) {
     if (!gate) return;
-    clearMsg();
+    setTab(typeof tab === "string" ? tab : "signin");
     gate.classList.add("is-on");
     gate.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-locked");
-    setTimeout(function () { if (gid) gid.focus({ preventScroll: true }); }, 80);
+    focusTabField();
   }
   function closeGate() {
     if (!gate) return;
     gate.classList.remove("is-on");
     gate.setAttribute("aria-hidden", "true");
     document.body.classList.remove("is-locked");
-    busy(false);
+    busy(false); sbusy(false);
   }
+  gtabBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (gbusy || sgbusy) return;
+      setTab(b.getAttribute("data-gtab"));
+      focusTabField();
+    });
+  });
   document.querySelectorAll("[data-open-gate]").forEach(function (b) {
     b.addEventListener("click", openGate);
   });
@@ -1187,21 +1292,115 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       busy(false);
       if (err && err.net) msg("gate.e.net", true);
       else if (err && err.status === 429) msg("gate.e.rate", true);
+      else if (err && err.code === "email_not_confirmed") msg("gate.e.notConfirmed", true);
       else if (err && (err.status === 400 || err.status === 401 || err.status === 422)) msg("gate.e.creds", true);
       else if (err && err.message === "page") { saveSession(null); msg("gate.e.page", true); }
       else msg("gate.e.fail", true);
     }
   });
 
-  /* already signed in? open the Almanac straight away */
-  (async function boot() {
+  if (sform) sform.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (sgbusy) return;
+    var user = ((ssu && ssu.value) || "").trim().toLowerCase();
+    var email = ((sem && sem.value) || "").trim().toLowerCase();
+    var pw = (sspw && sspw.value) || "";
+    var pw2 = (sspw2 && sspw2.value) || "";
+    clearsMsg();
+    if (!/^[a-z0-9_]{3,20}$/.test(user)) { smsg("gate.e.userFormat", true); if (ssu) ssu.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { smsg("gate.e.emailBad", true); if (sem) sem.focus(); return; }
+    if (/@almanac\.invalid$/i.test(email)) { smsg("gate.e.emailReserved", true); if (sem) sem.focus(); return; }
+    if (pw.length < 8) { smsg("gate.e.passShort", true); if (sspw) sspw.focus(); return; }
+    if (pw !== pw2) { smsg("gate.e.passDiff", true); if (sspw2) sspw2.focus(); return; }
+    sbusy(true);
+    try {
+      var un = await sbRpc("almanac_username_check", { p_username: user });
+      if (un === "format") { sbusy(false); smsg("gate.e.userFormat", true); if (ssu) ssu.focus(); return; }
+      if (un === "taken") { sbusy(false); smsg("gate.e.userTaken", true); if (ssu) ssu.focus(); return; }
+      var redir = location.origin + location.pathname;
+      var d;
+      try {
+        d = await sbAuth("signup?redirect_to=" + encodeURIComponent(redir), {
+          email: email,
+          password: pw,
+          data: { username: user, mockup: true }
+        });
+      } catch (err) {
+        sbusy(false);
+        if (err && err.net) { smsg("gate.e.net", true); return; }
+        if (err && err.status === 429) { smsg("gate.e.rate", true); return; }
+        if (err && (err.code === "user_already_exists" || err.code === "email_exists")) { smsg("gate.e.emailUsed", true); return; }
+        var em = String((err && err.message) || "");
+        if (em.indexOf("almanac_username_taken") > -1) { smsg("gate.e.userTaken", true); if (ssu) ssu.focus(); return; }
+        if (em.indexOf("almanac_email") > -1) { smsg("gate.e.emailBad", true); if (sem) sem.focus(); return; }
+        smsg("gate.e.signupFail", true);
+        return;
+      }
+      if (d && d.access_token) {
+        keepSession(d);
+        /* no verification step and no email: enter the member area directly */
+        var html = await loadAlmanac();
+        if (!html) throw new Error("auth");
+        sbusy(false);
+        closeGate();
+        enterAlmanac(html);
+        return;
+      }
+      sbusy(false);
+      smsg("gate.e.signupFail", true);
+    } catch (err) {
+      sbusy(false);
+      if (err && err.net) smsg("gate.e.net", true);
+      else if (err && err.status === 429) smsg("gate.e.rate", true);
+      else if (err && err.message === "page") { saveSession(null); smsg("gate.e.page", true); }
+      else smsg("gate.e.signupFail", true);
+    }
+  });
+
+  function readAuthHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return null;
+    var p;
+    try { p = new URLSearchParams(raw); } catch (e) { return null; }
+    if (p.get("error")) return { error: p.get("error_code") || p.get("error") || "error" };
+    if (p.get("access_token")) return {
+      access_token: p.get("access_token"),
+      refresh_token: p.get("refresh_token") || "",
+      expires_in: Number(p.get("expires_in")) || 3600,
+      type: p.get("type") || ""
+    };
+    return null;
+  }
+  function cleanAuthHash() {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+
+  /* email confirmation link, then existing session: open the Almanac straight away */
+  (function boot() {
+    var ah = readAuthHash();
+    if (ah) {
+      cleanAuthHash();
+      if (ah.error || !ah.access_token) {
+        openGate("signin");
+        msg("gate.e.link", true);
+        return;
+      }
+      keepSession(ah);
+      showVeil(true);
+      loadAlmanac().then(function (html) {
+        if (html) { enterAlmanac(html); return; }
+        saveSession(null); showVeil(false); openGate("signin"); msg("gate.e.page", true);
+      }).catch(function () {
+        saveSession(null); showVeil(false); openGate("signin"); msg("gate.e.page", true);
+      });
+      return;
+    }
     if (!readSession()) return;
     showVeil(true);
-    try {
-      var html = await loadAlmanac();
+    loadAlmanac().then(function (html) {
       if (html) { enterAlmanac(html); return; }
-    } catch (e) { /* expired or blocked: show the public page */ }
-    showVeil(false);
+      saveSession(null); showVeil(false);
+    }).catch(function () { showVeil(false); });
   })();
 })();
 </script>
