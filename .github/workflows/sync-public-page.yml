@@ -1,0 +1,37 @@
+name: Sync public page
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download updated page
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          url = 'https://uwghxfihxznhvhizujjn.supabase.co/rest/v1/rpc/_tmp_site_fetch'
+          key = 'sb_publishable_FD1iPhHle7rsL3cacvCA4A_wKDxUdFs'
+          req = urllib.request.Request(url, data=b'{}', method='POST', headers={'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              html = json.load(r)
+          assert isinstance(html, str) and len(html) > 100000
+          with open('index.html', 'w', encoding='utf-8', newline='') as f:
+              f.write(html)
+          print('downloaded', len(html), 'chars')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Vaybolik'
+          git config user.email 'vaybolik@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then
+            echo 'No changes to publish.'
+          else
+            git commit -m 'Publish updated public page with visitor sign-up flow'
+            git push origin HEAD:main
+          fi
