@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://uwghxfihxznhvhizujjn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vaybolik — Harm reduction education</title>
 <meta name="description" content="Public education about the harms of anabolic steroids, SARMs and peptides. Not medical advice. No products for sale.">
@@ -67,7 +68,17 @@ img, svg { display: block; max-width: 100%; }
 .signin { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 550; white-space: nowrap; transition: background .3s, border-color .3s, transform .35s var(--spring); }
 .signin:hover { background: rgba(255,255,255,.09); border-color: rgba(242,238,230,.35); transform: translateY(-1px); }
 .signin svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; }
-@media (max-width: 900px) { .nav { display: none; } .tools { margin-left: auto; } .btag { display: none; } }
+.menubtn { display: none; cursor: pointer; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); border-radius: 999px; width: 34px; height: 34px; place-items: center; padding: 0; color: var(--bone); }
+.menubtn:hover { background: rgba(255,255,255,.09); }
+.menubtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .nav.is-open { display: flex; flex-direction: column; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 8px 14px 12px; background: rgba(7,8,10,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); overflow: visible; }
+  .nav.is-open a { padding: 11px 10px; font-size: 14px; }
+  .menubtn { display: grid; }
+  .tools { margin-left: auto; }
+  .btag { display: none; }
+}
 @media (max-width: 560px) {
   .head { gap: 10px; padding-left: 14px; padding-right: 14px; }
   .mark { width: 30px; height: 30px; font-size: 13px; }
@@ -321,7 +332,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
     <span class="bname" data-i="brand">Vaybolik</span>
     <span class="btag" data-i="brandTag">Public education</span>
   </a>
-  <nav class="nav" data-iaria="nav.aria" aria-label="Sections">
+  <nav class="nav" id="nav" data-iaria="nav.aria" aria-label="Sections">
     <a href="#facts" data-i="nav.facts">The facts</a>
     <a href="#harm" data-i="nav.harm">How they harm</a>
     <a href="#types" data-i="nav.types">A closer look</a>
@@ -337,6 +348,9 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
     <button class="signin" type="button" data-open-gate data-ia="signin" aria-label="Member sign in">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       <span data-i="signin">Member sign in</span>
+    </button>
+    <button class="menubtn" type="button" id="menu-btn" aria-controls="nav" aria-expanded="false" data-ia="menu.aria" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </header>
@@ -596,7 +610,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       </div>
       <div class="foot-right">
         <button class="foot-link" type="button" data-open-gate data-i="signin">Member sign in</button>
-        <p data-i="foot.copy">© 2027 Vaybolik</p>
+        <p data-i="foot.copy">© 2026 Vaybolik</p>
       </div>
     </div>
   </div>
@@ -671,7 +685,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "meta.desc": "Public education about the harms of anabolic steroids, SARMs and peptides. Not medical advice. No products for sale.",
       "brand": "Vaybolik", "brandTag": "Public education",
       "nav.aria": "Sections", "nav.facts": "The facts", "nav.harm": "How they harm", "nav.types": "A closer look", "nav.reduce": "Harm reduction", "nav.help": "Getting help",
-      "lang.aria": "Language", "signin": "Member sign in",
+      "lang.aria": "Language", "menu.aria": "Menu", "signin": "Member sign in",
       "hero.eyebrow": "Public education · Harm reduction · No products for sale",
       "hero.t1": "The shortcut", "hero.t2": "is not <em>free</em>.",
       "hero.lede": "Steroids, SARMs and peptides are sold online as a fast way to change your body. This page explains what the research says about the harm they can cause — plainly, without judgement, and without selling anything.",
@@ -742,7 +756,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "gate.tabsAria": "Member access options", "gate.tabSignIn": "Sign in", "gate.tabSignUp": "Create account",
       "gate.userLabel": "Username", "gate.userPh": "your_username", "gate.userHint": "3–20 characters: letters, numbers, underscores.", "gate.emailLabel": "Email", "gate.emailPh": "you@example.com", "gate.pwNewLabel": "Password (8+ characters)", "gate.pw2Label": "Repeat password", "gate.signupSubmit": "Create account", "gate.signingUp": "Creating account…",
             "gate.e.needId": "Enter your email address.", "gate.e.needPw": "Enter your password.", "gate.e.creds": "Wrong sign-in details.", "gate.e.notConfirmed": "Confirm your email first. Check your inbox for the link.", "gate.e.net": "No connection. Try again.", "gate.e.rate": "Too many attempts. Wait a moment and try again.", "gate.e.fail": "Sign-in failed. Try again.", "gate.e.page": "Could not open the Almanac. Try again.", "gate.e.link": "This confirmation link is invalid or has expired. Sign in, or create the account again.",
-      "gate.e.userFormat": "Use 3–20 characters: letters, numbers or underscores.", "gate.e.userTaken": "That username is already taken.", "gate.e.emailBad": "Enter a valid email address.", "gate.e.emailReserved": "Use a real email address. This domain is reserved.", "gate.e.passShort": "Password must be at least 8 characters.", "gate.e.passDiff": "The passwords do not match.", "gate.e.signupFail": "Could not create the account. Try again.", "gate.e.emailUsed": "This email already has an account. Sign in instead.", 
+      "gate.e.userFormat": "Use 3–20 characters: letters, numbers or underscores.", "gate.e.emailBad": "Enter a valid email address.", "gate.e.emailReserved": "Use a real email address. This domain is reserved.", "gate.e.passShort": "Password must be at least 8 characters.", "gate.e.passDiff": "The passwords do not match.", "gate.e.signupFail": "Could not create the account. Try again.", "gate.e.signupTaken": "Could not create the account. That username or email may already be in use. Sign in, or try other details.", 
       "gate.opening": "Opening the Almanac…", "gate.openingSub": "Checking your access"
     },
     fr: {
@@ -750,7 +764,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "meta.desc": "Information publique sur les risques des stéroïdes anabolisants, des SARMs et des peptides. Pas un avis médical. Aucun produit en vente.",
       "brand": "Vaybolik", "brandTag": "Éducation publique",
       "nav.aria": "Sections", "nav.facts": "Les faits", "nav.harm": "Les risques", "nav.types": "En détail", "nav.reduce": "Réduction des risques", "nav.help": "Chercher de l'aide",
-      "lang.aria": "Langue", "signin": "Espace membre",
+      "lang.aria": "Langue", "menu.aria": "Menu", "signin": "Espace membre",
       "hero.eyebrow": "Éducation publique · Réduction des risques · Aucun produit en vente",
       "hero.t1": "Le raccourci", "hero.t2": "n'est pas <em>gratuit</em>.",
       "hero.lede": "Stéroïdes, SARMs et peptides sont vendus en ligne comme un moyen rapide de transformer son corps. Cette page explique ce que dit la recherche sur les dommages qu'ils peuvent causer — simplement, sans jugement, et sans rien vendre.",
@@ -821,7 +835,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "gate.tabsAria": "Options d'accès membre", "gate.tabSignIn": "Se connecter", "gate.tabSignUp": "Créer un compte",
       "gate.userLabel": "Nom d'utilisateur", "gate.userPh": "votre_nom", "gate.userHint": "3 à 20 caractères : lettres, chiffres, tirets bas.", "gate.emailLabel": "E-mail", "gate.emailPh": "vous@exemple.com", "gate.pwNewLabel": "Mot de passe (8 caractères min.)", "gate.pw2Label": "Répétez le mot de passe", "gate.signupSubmit": "Créer le compte", "gate.signingUp": "Création…",
             "gate.e.needId": "Entrez votre adresse e-mail.", "gate.e.needPw": "Entrez votre mot de passe.", "gate.e.creds": "Identifiants incorrects.", "gate.e.notConfirmed": "Confirmez d'abord votre e-mail. Consultez votre boîte de réception.", "gate.e.net": "Pas de connexion. Réessayez.", "gate.e.rate": "Trop de tentatives. Patientez un instant et réessayez.", "gate.e.fail": "Échec de la connexion. Réessayez.", "gate.e.page": "Impossible d'ouvrir l'Almanach. Réessayez.", "gate.e.link": "Ce lien de confirmation est invalide ou expiré. Connectez-vous, ou recréez le compte.",
-      "gate.e.userFormat": "Utilisez 3 à 20 caractères : lettres, chiffres ou tirets bas.", "gate.e.userTaken": "Ce nom d'utilisateur est déjà pris.", "gate.e.emailBad": "Entrez une adresse e-mail valide.", "gate.e.emailReserved": "Utilisez une vraie adresse e-mail. Ce domaine est réservé.", "gate.e.passShort": "Le mot de passe doit contenir au moins 8 caractères.", "gate.e.passDiff": "Les mots de passe ne correspondent pas.", "gate.e.signupFail": "Impossible de créer le compte. Réessayez.", "gate.e.emailUsed": "Un compte existe déjà avec cet e-mail. Connectez-vous plutôt.", 
+      "gate.e.userFormat": "Utilisez 3 à 20 caractères : lettres, chiffres ou tirets bas.", "gate.e.emailBad": "Entrez une adresse e-mail valide.", "gate.e.emailReserved": "Utilisez une vraie adresse e-mail. Ce domaine est réservé.", "gate.e.passShort": "Le mot de passe doit contenir au moins 8 caractères.", "gate.e.passDiff": "Les mots de passe ne correspondent pas.", "gate.e.signupFail": "Impossible de créer le compte. Réessayez.", "gate.e.signupTaken": "Impossible de créer le compte. Ce nom d'utilisateur ou cet e-mail est peut-être déjà utilisé. Connectez-vous ou essayez d'autres informations.", 
       "gate.opening": "Ouverture de l'Almanach…", "gate.openingSub": "Vérification de votre accès"
     },
     ru: {
@@ -829,7 +843,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "meta.desc": "Публичная информация о вреде анаболических стероидов, SARMs и пептидов. Не медицинский совет. Ничего не продаётся.",
       "brand": "Vaybolik", "brandTag": "Просвещение",
       "nav.aria": "Разделы", "nav.facts": "Факты", "nav.harm": "Чем вредят", "nav.types": "Подробнее", "nav.reduce": "Снижение вреда", "nav.help": "Где помочь",
-      "lang.aria": "Язык", "signin": "Вход для участников",
+      "lang.aria": "Язык", "menu.aria": "Меню", "signin": "Вход для участников",
       "hero.eyebrow": "Просвещение · Снижение вреда · Ничего не продаётся",
       "hero.t1": "Короткий путь", "hero.t2": "не <em>бесплатный</em>.",
       "hero.lede": "Стероиды, SARMs и пептиды продают онлайн как быстрый способ изменить тело. Эта страница объясняет, что говорят исследования о вреде, который они могут причинить — простыми словами, без осуждения и без продажи чего-либо.",
@@ -900,7 +914,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       "gate.tabsAria": "Способы входа", "gate.tabSignIn": "Войти", "gate.tabSignUp": "Создать аккаунт",
       "gate.userLabel": "Имя пользователя", "gate.userPh": "ваш_логин", "gate.userHint": "3–20 символов: буквы, цифры, подчёркивания.", "gate.emailLabel": "E-mail", "gate.emailPh": "you@example.com", "gate.pwNewLabel": "Пароль (минимум 8 символов)", "gate.pw2Label": "Повторите пароль", "gate.signupSubmit": "Создать аккаунт", "gate.signingUp": "Создаём аккаунт…",
             "gate.e.needId": "Введите адрес e-mail.", "gate.e.needPw": "Введите пароль.", "gate.e.creds": "Неверные данные для входа.", "gate.e.notConfirmed": "Сначала подтвердите e-mail. Проверьте почту.", "gate.e.net": "Нет соединения. Попробуйте ещё раз.", "gate.e.rate": "Слишком много попыток. Подождите немного и попробуйте снова.", "gate.e.fail": "Не удалось войти. Попробуйте ещё раз.", "gate.e.page": "Не удалось открыть Альманах. Попробуйте ещё раз.", "gate.e.link": "Ссылка подтверждения недействительна или устарела. Войдите или создайте аккаунт заново.",
-      "gate.e.userFormat": "Используйте 3–20 символов: буквы, цифры или подчёркивания.", "gate.e.userTaken": "Это имя пользователя уже занято.", "gate.e.emailBad": "Введите корректный e-mail.", "gate.e.emailReserved": "Укажите настоящий e-mail. Этот домен зарезервирован.", "gate.e.passShort": "Пароль должен быть не короче 8 символов.", "gate.e.passDiff": "Пароли не совпадают.", "gate.e.signupFail": "Не удалось создать аккаунт. Попробуйте ещё раз.", "gate.e.emailUsed": "Этот e-mail уже зарегистрирован. Войдите вместо этого.", 
+      "gate.e.userFormat": "Используйте 3–20 символов: буквы, цифры или подчёркивания.", "gate.e.emailBad": "Введите корректный e-mail.", "gate.e.emailReserved": "Укажите настоящий e-mail. Этот домен зарезервирован.", "gate.e.passShort": "Пароль должен быть не короче 8 символов.", "gate.e.passDiff": "Пароли не совпадают.", "gate.e.signupFail": "Не удалось создать аккаунт. Попробуйте ещё раз.", "gate.e.signupTaken": "Не удалось создать аккаунт. Возможно, это имя пользователя или e-mail уже заняты. Войдите или попробуйте другие данные.", 
       "gate.opening": "Открываем Альманах…", "gate.openingSub": "Проверяем ваш доступ"
     }
   };
@@ -1035,6 +1049,23 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
       if (next) { next.focus(); pickTab(next.getAttribute("data-tab")); }
     });
   });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById("menu-btn");
+  var navEl = document.getElementById("nav");
+  function setMenu(open) {
+    if (!menuBtn || !navEl) return;
+    navEl.classList.toggle("is-open", !!open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (menuBtn && navEl) {
+    menuBtn.addEventListener("click", function () { setMenu(!navEl.classList.contains("is-open")); });
+    navEl.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navEl.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
+  }
 
   /* ---------- ambient canvas ---------- */
   (function canvas() {
@@ -1274,6 +1305,7 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
   }
   function openGate(tab, trigger) {
     if (!gate) return;
+    setMenu(false);
     lastGateTrigger = trigger || (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
     gate.removeAttribute("inert");
     setTab(typeof tab === "string" ? tab : "signin");
@@ -1375,9 +1407,6 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
     if (pw !== pw2) { smsg("gate.e.passDiff", true); if (sspw2) sspw2.focus(); return; }
     sbusy(true);
     try {
-      var un = await sbRpc("almanac_username_check", { p_username: user });
-      if (un === "format") { sbusy(false); smsg("gate.e.userFormat", true); if (ssu) ssu.focus(); return; }
-      if (un === "taken") { sbusy(false); smsg("gate.e.userTaken", true); if (ssu) ssu.focus(); return; }
       var redir = location.origin + location.pathname;
       var d;
       try {
@@ -1390,9 +1419,9 @@ footer { border-top: 1px solid var(--line); padding: 34px 0 42px; position: rela
         sbusy(false);
         if (err && err.net) { smsg("gate.e.net", true); return; }
         if (err && err.status === 429) { smsg("gate.e.rate", true); return; }
-        if (err && (err.code === "user_already_exists" || err.code === "email_exists")) { smsg("gate.e.emailUsed", true); return; }
+        if (err && (err.code === "user_already_exists" || err.code === "email_exists")) { smsg("gate.e.signupTaken", true); return; }
         var em = String((err && err.message) || "");
-        if (em.indexOf("almanac_username_taken") > -1) { smsg("gate.e.userTaken", true); if (ssu) ssu.focus(); return; }
+        if (em.indexOf("almanac_username_taken") > -1) { smsg("gate.e.signupTaken", true); return; }
         if (em.indexOf("almanac_email") > -1) { smsg("gate.e.emailBad", true); if (sem) sem.focus(); return; }
         smsg("gate.e.signupFail", true);
         return;
